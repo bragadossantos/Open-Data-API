@@ -1,0 +1,19 @@
+name: Nova funcionalidade
+description: Propor uma rota, um conjunto de dados ou uma melhoria
+title: "[ideia] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema resolve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte oficial dos dados, se houver dados novos

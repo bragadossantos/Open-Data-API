@@ -1,0 +1,24 @@
+name: Dado errado
+description: Um nome, código, data ou taxa não corresponde à fonte oficial
+title: "[dado] "
+labels: ["dado errado"]
+body:
+  - type: input
+    id: atual
+    attributes:
+      label: Valor atual
+    validations:
+      required: true
+  - type: input
+    id: correto
+    attributes:
+      label: Valor correto
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte oficial
+      description: Número da lei e página do Diário da República
+    validations:
+      required: true
