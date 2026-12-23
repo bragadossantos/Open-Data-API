@@ -1,0 +1,24 @@
+name: Erro na API
+description: Um pedido devolve um erro ou um resultado inesperado
+title: "[erro] "
+labels: ["bug"]
+body:
+  - type: input
+    id: pedido
+    attributes:
+      label: Pedido
+      placeholder: GET /v1/provincias/CDA
+    validations:
+      required: true
+  - type: textarea
+    id: resposta
+    attributes:
+      label: Resposta recebida
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resposta esperada
+    validations:
+      required: true
