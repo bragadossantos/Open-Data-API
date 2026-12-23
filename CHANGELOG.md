@@ -8,3 +8,4 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 - Estrutura do repositório: licença, guia de contribuição, modelos de issue e de Pull Request, e CI.
 - Regras dos feriados, pontes e datas de celebração nacional (Lei n.º 11/18), a partir de 2019.
+- Dados da divisão político-administrativa: 21 províncias, 326 municípios e 378 comunas.
