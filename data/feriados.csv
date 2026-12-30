@@ -1,0 +1,21 @@
+tipo,mes,dia,dias_desde_pascoa,nome
+feriado,1,1,,Dia do Ano Novo
+feriado,2,4,,Dia do Início da Luta Armada de Libertação Nacional
+feriado,3,8,,Dia Internacional da Mulher
+feriado,3,23,,Dia da Libertação da África Austral
+feriado,,,-47,Dia do Carnaval
+feriado,4,4,,Dia da Paz e da Reconciliação Nacional
+feriado,,,-2,Sexta-Feira Santa
+feriado,5,1,,Dia Internacional do Trabalhador
+feriado,9,17,,Dia do Fundador da Nação e do Herói Nacional
+feriado,11,2,,Dia dos Finados
+feriado,11,11,,Dia da Independência
+feriado,12,25,,Dia de Natal e da Família
+celebracao,1,4,,Dia dos Mártires da Repressão Colonial
+celebracao,1,15,,Dia do Antigo Combatente e Veterano da Pátria
+celebracao,3,2,,Dia da Mulher Angolana
+celebracao,3,15,,Dia da Expansão da Luta Armada de Libertação Nacional
+celebracao,4,14,,Dia da Juventude Angolana
+celebracao,5,25,,Dia de África
+celebracao,6,1,,Dia Internacional da Criança
+celebracao,12,10,,Dia Internacional dos Direitos Humanos

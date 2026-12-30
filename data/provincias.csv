@@ -1,0 +1,22 @@
+codigo,numero,nome,sede_codigo,sede,pagina
+CDA,01,Cabinda,0101,Cabinda,20315
+ZRE,02,Zaire,0202,Mbanza Kongo,20315
+UGE,03,Uíge,0314,Uíge,20316
+BGO,04,Bengo,0401,Dande,20317
+LDA,05,Luanda,0501,Ingombota,20318
+IBE,06,Icolo e Bengo,0601,Catete,20318
+CNO,07,Cuanza-Norte,0701,Cazengo,20319
+CSU,08,Cuanza-Sul,0801,Sumbe,20320
+MJE,09,Malanje,0902,Malanje,20321
+LNO,10,Lunda-Norte,1002,Dundo,20322
+LSU,11,Lunda-Sul,1101,Saurimo,20323
+MCO,12,Moxico,1201,Luena,20323
+MLE,13,Moxico Leste,1301,Cazombo,20324
+BIE,14,Bié,1403,Cuito,20325
+HBO,15,Huambo,1502,Huambo,20326
+BLA,16,Benguela,1601,Benguela,20327
+NBE,17,Namibe,1701,Moçâmedes,20328
+HLA,18,Huíla,1804,Lubango,20329
+CNE,19,Cunene,1902,Cuanhama,20330
+CGO,20,Cubango,2001,Menongue,20330
+CDO,21,Cuando,2103,Mavinga,20331
