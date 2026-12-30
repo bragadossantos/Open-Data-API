@@ -12,6 +12,22 @@ permissions:
 jobs:
   verificar:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: angola
+          POSTGRES_PASSWORD: angola
+          POSTGRES_DB: angola
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U angola"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://angola:angola@localhost:5432/angola
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -24,3 +40,4 @@ jobs:
       - run: ruff format --check .
       - run: mypy
       - run: pytest
+      - run: docker build .

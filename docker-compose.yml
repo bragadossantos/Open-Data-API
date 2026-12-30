@@ -1,0 +1,30 @@
+# Só para correr em local: a palavra-passe não serve para produção.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: angola
+      POSTGRES_PASSWORD: angola
+      POSTGRES_DB: angola
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "angola"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://angola:angola@db:5432/angola
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dados:
