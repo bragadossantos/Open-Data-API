@@ -31,6 +31,12 @@ def test_health(url: str, codigo: int, base_de_dados: str) -> None:
     assert resposta.json()["base_de_dados"] == base_de_dados
 
 
+def test_ping_sem_base_de_dados() -> None:
+    resposta = TestClient(app).get("/ping")
+    assert resposta.status_code == 200
+    assert resposta.json() == {"estado": "ok"}
+
+
 def test_cors_permite_get_publico() -> None:
     resposta = TestClient(app).get(
         "/v1/feriados/2027",

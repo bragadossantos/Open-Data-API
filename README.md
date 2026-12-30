@@ -79,6 +79,7 @@ O repositório inclui um [`render.yaml`](render.yaml) pronto para deploy com Doc
 
 | Método | Rota | Descrição |
 | --- | --- | --- |
+| `GET` | `/ping` | Resposta leve sem aceder à base de dados (útil para monitorização/keep-alive). |
 | `GET` | `/health` | Estado da API e da ligação à base de dados (`200` ou `503`). |
 
 ### Divisão político-administrativa (`/v1`)
