@@ -2,11 +2,14 @@
 
 API pública e gratuita com dados de referência de Angola — **divisão político-administrativa** e **feriados nacionais** — onde cada dado indica a fonte oficial do Diário da República.
 
+- **API pública:** <https://angola-open-data-api.onrender.com>
 - **Versão actual:** `0.1.0`
-- **Documentação interactiva (Swagger UI):** `/docs`
-- **Especificação OpenAPI:** `/openapi.json`
-- **ReDoc:** `/redoc`
+- **Documentação interactiva (Swagger UI):** <https://angola-open-data-api.onrender.com/docs>
+- **Especificação OpenAPI:** <https://angola-open-data-api.onrender.com/openapi.json>
+- **ReDoc:** <https://angola-open-data-api.onrender.com/redoc>
 - **Licença:** [MIT](LICENSE)
+
+> Nota: no plano gratuito do Render, após 15 minutos sem pedidos, o primeiro pedido pode demorar ~50–60 segundos enquanto o serviço acorda.
 
 ---
 
