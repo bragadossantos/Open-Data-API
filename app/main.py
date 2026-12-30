@@ -1,0 +1,33 @@
+from typing import Annotated, Literal
+
+from fastapi import Depends, FastAPI, Response, status
+from pydantic import BaseModel
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+
+from app import __version__
+from app.db import get_session
+
+app = FastAPI(
+    title="Angola Open Data API",
+    description="Dados de referência de Angola, com a fonte oficial de cada um.",
+    version=__version__,
+)
+
+
+class Saude(BaseModel):
+    estado: Literal["ok", "erro"]
+    base_de_dados: Literal["ok", "indisponivel"]
+    versao: str
+
+
+@app.get("/health", responses={503: {"model": Saude}})
+def health(response: Response, session: Annotated[Session, Depends(get_session)]) -> Saude:
+    """Estado do serviço e da ligação à base de dados."""
+    try:
+        session.execute(text("SELECT 1"))
+    except SQLAlchemyError:
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+        return Saude(estado="erro", base_de_dados="indisponivel", versao=__version__)
+    return Saude(estado="ok", base_de_dados="ok", versao=__version__)
