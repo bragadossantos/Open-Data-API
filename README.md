@@ -201,9 +201,55 @@ curl "http://localhost:8000/v1/feriados/2027?tipo=ponte"
 }
 ```
 
+### Validar um IBAN angolano
+
+```bash
+curl "https://angola-open-data-api.onrender.com/v1/bancos/validar-iban?iban=AO06004400006729503010102"
+```
+
+```json
+{
+  "iban": "AO06004400006729503010102",
+  "valido": true,
+  "motivo": null,
+  "codigo_banco": "0044",
+  "codigo_balcao": "0000",
+  "numero_conta": "6729503010102",
+  "banco": {
+    "codigo": "0044",
+    "sigla": "BSOL",
+    "nome": "Banco Sol, S.A.",
+    "prefixo_iban": "AO060044",
+    "swift": "SOLOAOLU",
+    "fonte": {
+      "entidade": "Banco Nacional de Angola (BNA)",
+      "referencia": "Lista de instituições bancárias autorizadas e Aviso n.º 06/2015",
+      "url": "https://www.bna.ao"
+    }
+  }
+}
+```
+
+### Validar um número telefónico
+
+```bash
+curl "https://angola-open-data-api.onrender.com/v1/telefones/validar?numero=%2B244923456789"
+```
+
+```json
+{
+  "numero_normalizado": "+244923456789",
+  "valido": true,
+  "motivo": null,
+  "tipo": "movel",
+  "prefixo": "92",
+  "operadora_ou_provincia": "Unitel"
+}
+```
+
 ---
 
-## O que não está incluído na `0.1.0`
+## O que não está incluído na `0.2.0`
 
 - Taxas de câmbio (fora do âmbito até existir fonte oficial definida).
 - Feriados anteriores a 2019, feriados locais e tolerâncias de ponto decretadas pontualmente.
