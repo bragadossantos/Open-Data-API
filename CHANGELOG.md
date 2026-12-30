@@ -4,6 +4,14 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ## [Por publicar]
 
+## [0.2.0] - 2026-12-30
+
+### Adicionado
+
+- Bancos comerciais autorizados pelo BNA (`data/bancos.csv`), rotas `/v1/bancos`, `/v1/bancos/{identificador}` e validação de IBAN angolano (25 caracteres, ISO 7064 Mod 97-10) em `/v1/bancos/validar-iban`.
+- Prefixos telefónicos do Plano Nacional de Numeração do INACOM (`data/prefixos_telefone.csv`), rotas `/v1/telefones/prefixos` e validação E.164 (`+244` + 9 dígitos) em `/v1/telefones/validar`.
+- Endpoint leve `GET /ping` sem acesso à base de dados e configuração de deploy para Render + Neon (`render.yaml`, CORS público).
+
 ## [0.1.0] - 2026-12-30
 
 ### Adicionado

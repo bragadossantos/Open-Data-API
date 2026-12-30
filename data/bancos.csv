@@ -1,0 +1,22 @@
+codigo,sigla,nome,prefixo_iban,swift
+0004,BCGA,"Banco Caixa Geral Angola, S.A.",AO060004,BCGAAOLU
+0005,BCI,"Banco de Comércio e Indústria, S.A.",AO060005,BCIDAOLU
+0006,BFA,"Banco de Fomento Angola, S.A.",AO060006,BMFXAOLU
+0010,BPC,"Banco de Poupança e Crédito, S.A.",AO060010,BPCLAOLU
+0040,BAI,"Banco Angolano de Investimentos, S.A.",AO060040,BAIPAOLU
+0043,BCA,"Banco Comercial Angolano, S.A.",AO060043,COMLAOLU
+0044,BSOL,"Banco Sol, S.A.",AO060044,SOLOAOLU
+0045,BE,"Banco Económico, S.A.",AO060045,BESCAOLU
+0047,KEVE,"Banco Keve, S.A.",AO060047,BRDKAOLU
+0051,BIC,"Banco BIC, S.A.",AO060051,BCCBAOLU
+0052,BNI,"Banco de Negócios Internacional, S.A.",AO060052,BNICAOLU
+0054,BDA,"Banco de Desenvolvimento de Angola, S.A.",AO060054,BDAAAOLU
+0055,BMA,"Banco Millennium Atlântico, S.A.",AO060055,PRTLAOLU
+0058,ACCESS,"Access Bank Angola, S.A.",AO060058,
+0059,BCH,"Banco Comercial do Huambo, S.A.",AO060059,BCHUAOLU
+0060,SBA,"Standard Bank de Angola, S.A.",AO060060,SBICAOLU
+0062,BVB,"Banco Valor, S.A.",AO060062,BVBXAOLU
+0066,YETU,"Banco Yetu, S.A.",AO060066,YETUAOLU
+0067,BIR,"Banco de Investimento Rural, S.A.",AO060067,BIRVAOLU
+0070,BCS,"Banco de Crédito do Sul, S.A.",AO060070,CDTSAOLU
+0071,BOCLB,"Banco da China Limitada - Sucursal em Luanda",AO060071,BKCHAOLU

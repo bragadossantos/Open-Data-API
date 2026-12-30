@@ -1,9 +1,9 @@
 # Angola Open Data API
 
-API pública e gratuita com dados de referência de Angola — **divisão político-administrativa** e **feriados nacionais** — onde cada dado indica a fonte oficial do Diário da República.
+API pública e gratuita com dados de referência de Angola — **divisão político-administrativa**, **feriados nacionais**, **bancos/IBAN** e **prefixos telefónicos** — onde cada dado indica a fonte oficial.
 
 - **API pública:** <https://angola-open-data-api.onrender.com>
-- **Versão actual:** `0.1.0`
+- **Versão actual:** `0.2.0`
 - **Documentação interactiva (Swagger UI):** <https://angola-open-data-api.onrender.com/docs>
 - **Especificação OpenAPI:** <https://angola-open-data-api.onrender.com/openapi.json>
 - **ReDoc:** <https://angola-open-data-api.onrender.com/redoc>
@@ -21,8 +21,10 @@ API pública e gratuita com dados de referência de Angola — **divisão polít
 | Municípios | 326 | Lei n.º 8/25, anexo |
 | Comunas | 378 | Lei n.º 8/25, anexo |
 | Feriados, pontes e celebrações | 12 feriados + 8 celebrações/ano (desde 2019) | Lei n.º 11/18, de 28 de Setembro (DR I Série, n.º 147, pp. 4659–4660) |
+| Bancos comerciais e IBAN | 21 instituições autorizadas | Banco Nacional de Angola (BNA) — Aviso n.º 06/2015 |
+| Prefixos telefónicos | Fixos por província e séries móveis | INACOM — Plano Nacional de Numeração (PNN) |
 
-Mais detalhes sobre os ficheiros de origem e critérios de transcrição em [`data/README.md`](data/README.md) e [`data/feriados.md`](data/feriados.md).
+Mais detalhes sobre os ficheiros de origem e critérios de transcrição em [`data/README.md`](data/README.md), [`data/feriados.md`](data/feriados.md), [`data/bancos.md`](data/bancos.md) e [`data/prefixos_telefone.md`](data/prefixos_telefone.md).
 
 ---
 
@@ -105,6 +107,21 @@ Calculados a partir de `2019` com base na Lei n.º 11/18. Anos anteriores a `201
 | --- | --- | --- | --- |
 | `GET` | `/v1/feriados` | `ano` (def. ano actual, ≥ 2019), `tipo` (`feriado`, `ponte`, `celebracao`) | Feriados, pontes e celebrações do ano. |
 | `GET` | `/v1/feriados/{ano}` | `tipo` (`feriado`, `ponte`, `celebracao`) | Mesmo resultado, com o ano no caminho. |
+
+### Bancos e IBAN (`/v1`)
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/bancos` | `q` | Lista bancos comerciais licenciados pelo BNA (nome, sigla, código, prefixo IBAN e SWIFT). |
+| `GET` | `/v1/bancos/validar-iban` | `iban` | Valida IBAN angolano (25 caracteres, ISO 7064 Mod 97-10) e identifica o banco. |
+| `GET` | `/v1/bancos/{identificador}` | — | Detalhe de um banco pelo código BNA (ex.: `0040`) ou sigla (ex.: `BAI`). |
+
+### Telefones (`/v1`)
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/telefones/prefixos` | `tipo` (`fixo`, `movel`), `q` | Lista prefixos do Plano Nacional de Numeração (INACOM). |
+| `GET` | `/v1/telefones/validar` | `numero` | Valida e classifica um número angolano (`+244` + 9 dígitos E.164). |
 
 ---
 
