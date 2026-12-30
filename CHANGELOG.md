@@ -4,6 +4,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ## [Por publicar]
 
+## [0.1.0] - 2026-12-30
+
 ### Adicionado
 
 - Rotas `/v1/feriados` e `/v1/feriados/{ano}` com filtro por tipo (`feriado`, `ponte`, `celebracao`), dia da semana e fonte oficial (Lei n.º 11/18).
