@@ -23,5 +23,6 @@ Rotas disponíveis:
 - `GET /v1/municipios` e `GET /v1/municipios/{codigo}`
 - `GET /v1/municipios/{codigo}/comunas`
 - `GET /v1/comunas` e `GET /v1/comunas/{codigo}`
+- `GET /v1/feriados` e `GET /v1/feriados/{ano}`
 
 Se a porta 8000 ou a 5433 estiverem ocupadas, define `API_PORT` ou `DB_PORT`.

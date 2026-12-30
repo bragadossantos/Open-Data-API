@@ -6,6 +6,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ### Adicionado
 
+- Rotas `/v1/feriados` e `/v1/feriados/{ano}` com filtro por tipo (`feriado`, `ponte`, `celebracao`), dia da semana e fonte oficial (Lei n.º 11/18).
 - Rotas `/v1` para a divisão político-administrativa: províncias, municípios e comunas com pesquisa normalizada, paginação e fonte oficial.
 - Base da API com FastAPI, PostgreSQL, migrações Alembic, script `seed`, `/health` e Docker Compose.
 - Estrutura do repositório: licença, guia de contribuição, modelos de issue e de Pull Request, e CI.
