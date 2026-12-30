@@ -32,6 +32,12 @@ class Saude(BaseModel):
     versao: str
 
 
+@app.get("/ping")
+def ping() -> dict[str, str]:
+    """Resposta leve sem aceder à base de dados (útil para keep-alive/uptime)."""
+    return {"estado": "ok"}
+
+
 @app.get("/health", responses={503: {"model": Saude}})
 def health(response: Response, session: Annotated[Session, Depends(get_session)]) -> Saude:
     """Estado do serviço e da ligação à base de dados."""
