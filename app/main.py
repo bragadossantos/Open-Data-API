@@ -1,6 +1,7 @@
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, Response, status
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -14,6 +15,12 @@ app = FastAPI(
     title="Angola Open Data API",
     description="Dados de referência de Angola, com a fonte oficial de cada um.",
     version=__version__,
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET", "HEAD", "OPTIONS"],
+    allow_headers=["*"],
 )
 app.include_router(divisao.router)
 app.include_router(feriados.router)

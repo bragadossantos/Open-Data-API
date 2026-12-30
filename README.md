@@ -59,6 +59,17 @@ uvicorn app.main:app --reload
 
 ---
 
+## Publicar no Render + Neon
+
+O repositório inclui um [`render.yaml`](render.yaml) pronto para deploy com Docker (plano gratuito).
+
+1. Cria uma base de dados PostgreSQL no [Neon](https://neon.tech) e copia a string de ligação (**com o prefixo `postgresql+psycopg://`**).
+2. No [Render](https://render.com), escolhe **New → Blueprint** e selecciona este repositório (`main`).
+3. Define a variável de ambiente `DATABASE_URL` com a string do Neon.
+4. O Render faz o build da imagem Docker, corre as migrações e o `seed`, e verifica `/health`.
+
+---
+
 ## Referência de rotas
 
 ### Estado do serviço
