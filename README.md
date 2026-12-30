@@ -14,6 +14,14 @@ docker compose up --build
 
 Cria as tabelas, carrega os dados e serve a API em <http://localhost:8000>. A documentação fica em
 <http://localhost:8000/docs> e o estado do serviço em <http://localhost:8000/health>.
-Por agora só existe `/health`; as rotas dos dados vêm a seguir.
+
+Rotas disponíveis:
+
+- `GET /health`
+- `GET /v1/provincias` e `GET /v1/provincias/{codigo}`
+- `GET /v1/provincias/{codigo}/municipios`
+- `GET /v1/municipios` e `GET /v1/municipios/{codigo}`
+- `GET /v1/municipios/{codigo}/comunas`
+- `GET /v1/comunas` e `GET /v1/comunas/{codigo}`
 
 Se a porta 8000 ou a 5433 estiverem ocupadas, define `API_PORT` ou `DB_PORT`.
