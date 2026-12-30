@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: angola-open-data-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
