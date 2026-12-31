@@ -4,6 +4,12 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ## [Por publicar]
 
+## [0.3.0] - 2026-12-31
+
+### Alterado
+
+- **Breaking:** endpoints, parâmetros de consulta e chaves JSON (entrada e saída) padronizados em inglês (`/v1/provinces`, `/v1/municipalities`, `/v1/communes`, `/v1/holidays`, `/v1/banks`, `/v1/phones`), mantendo os valores oficiais e a documentação em português.
+
 ## [0.2.0] - 2026-12-30
 
 ### Adicionado
