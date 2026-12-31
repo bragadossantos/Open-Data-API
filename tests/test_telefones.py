@@ -13,25 +13,25 @@ def test_prefixos_unicos() -> None:
 
 
 def test_listar_e_filtrar_prefixos() -> None:
-    todos = client.get("/v1/telefones/prefixos")
+    todos = client.get("/v1/phones/prefixes")
     assert todos.status_code == 200
     assert len(todos.json()) == len(listar_todos_prefixos())
 
-    fixos = client.get("/v1/telefones/prefixos", params={"tipo": "fixo"})
+    fixos = client.get("/v1/phones/prefixes", params={"type": "fixed"})
     assert fixos.status_code == 200
-    assert all(p["tipo"] == "fixo" for p in fixos.json())
+    assert all(p["type"] == "fixed" for p in fixos.json())
 
-    luanda = client.get("/v1/telefones/prefixos", params={"q": "luanda"})
+    luanda = client.get("/v1/phones/prefixes", params={"q": "luanda"})
     assert luanda.status_code == 200
-    assert all(p["operadora_ou_provincia"] == "Luanda" for p in luanda.json())
+    assert all(p["operator_or_province"] == "Luanda" for p in luanda.json())
 
 
 def test_validar_telefones() -> None:
-    movel = client.get("/v1/telefones/validar", params={"numero": "+244 923 456 789"})
+    movel = client.get("/v1/phones/validate", params={"number": "+244 923 456 789"})
     assert movel.status_code == 200
-    assert movel.json()["valido"] is True
-    assert movel.json()["numero_normalizado"] == "+244923456789"
-    assert movel.json()["tipo"] == "movel"
+    assert movel.json()["valid"] is True
+    assert movel.json()["normalized_number"] == "+244923456789"
+    assert movel.json()["type"] == "mobile"
 
     fixo = validar_telefone("00244222123456")
     assert fixo.valido is True

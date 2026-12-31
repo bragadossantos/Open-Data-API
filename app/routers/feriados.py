@@ -1,4 +1,5 @@
 from datetime import date
+from enum import StrEnum
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Path, Query, status
@@ -6,7 +7,7 @@ from pydantic import BaseModel
 
 from app.feriados import PRIMEIRO_ANO, Tipo, dias_do_ano
 
-router = APIRouter(prefix="/v1", tags=["feriados"])
+router = APIRouter(prefix="/v1", tags=["holidays"])
 
 _DIAS_SEMANA = (
     "segunda-feira",
@@ -19,59 +20,69 @@ _DIAS_SEMANA = (
 )
 
 
-class FonteFeriados(BaseModel):
-    diploma: str = "Lei n.º 11/18, de 28 de Setembro"
-    diario_da_republica: str = "I Série, n.º 147"
-    paginas: str = "4659-4660"
+class HolidayType(StrEnum):
+    HOLIDAY = "holiday"
+    BRIDGE = "bridge"
+    OBSERVANCE = "observance"
 
 
-class DiaOut(BaseModel):
-    data: date
-    nome: str
-    tipo: Tipo
-    dia_semana: str
+_TIPO_PARA_EN: dict[Tipo, HolidayType] = {
+    Tipo.FERIADO: HolidayType.HOLIDAY,
+    Tipo.PONTE: HolidayType.BRIDGE,
+    Tipo.CELEBRACAO: HolidayType.OBSERVANCE,
+}
 
 
-class FeriadosAnoOut(BaseModel):
-    ano: int
-    fonte: FonteFeriados
-    dias: list[DiaOut]
+class HolidaySource(BaseModel):
+    act: str = "Lei n.º 11/18, de 28 de Setembro"
+    official_gazette: str = "I Série, n.º 147"
+    pages: str = "4659-4660"
 
 
-TipoFiltroDep = Annotated[
-    Tipo | None,
-    Query(description="Filtrar por tipo: `feriado`, `ponte` ou `celebracao`."),
+class HolidayDayOut(BaseModel):
+    date: date
+    name: str
+    type: HolidayType
+    weekday: str
+
+
+class HolidaysYearOut(BaseModel):
+    year: int
+    source: HolidaySource
+    days: list[HolidayDayOut]
+
+
+TypeFilterDep = Annotated[
+    HolidayType | None,
+    Query(description="Filtrar por tipo: `holiday`, `bridge` ou `observance`."),
 ]
 
 
-def _resposta_ano(ano: int, tipo: Tipo | None) -> FeriadosAnoOut:
+def _year_response(year: int, holiday_type: HolidayType | None) -> HolidaysYearOut:
     try:
-        dias = dias_do_ano(ano)
+        dias = dias_do_ano(year)
     except ValueError as erro:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(erro),
         ) from erro
-    if tipo is not None:
-        dias = [d for d in dias if d.tipo is tipo]
-    return FeriadosAnoOut(
-        ano=ano,
-        fonte=FonteFeriados(),
-        dias=[
-            DiaOut(
-                data=d.data,
-                nome=d.nome,
-                tipo=d.tipo,
-                dia_semana=_DIAS_SEMANA[d.data.weekday()],
-            )
-            for d in dias
-        ],
-    )
+    itens = [
+        HolidayDayOut(
+            date=d.data,
+            name=d.nome,
+            type=_TIPO_PARA_EN[d.tipo],
+            weekday=_DIAS_SEMANA[d.data.weekday()],
+        )
+        for d in dias
+    ]
+    if holiday_type is not None:
+        itens = [item for item in itens if item.type is holiday_type]
+    return HolidaysYearOut(year=year, source=HolidaySource(), days=itens)
 
 
-@router.get("/feriados", response_model=FeriadosAnoOut)
-def listar_feriados(
-    ano: Annotated[
+@router.get("/holidays", response_model=HolidaysYearOut)
+def list_holidays(
+    year: Annotated[
         int | None,
         Query(
             ge=PRIMEIRO_ANO,
@@ -79,15 +90,15 @@ def listar_feriados(
             description="Ano pretendido (por defeito, o ano actual).",
         ),
     ] = None,
-    tipo: TipoFiltroDep = None,
-) -> FeriadosAnoOut:
+    type: TypeFilterDep = None,
+) -> HolidaysYearOut:
     """Lista os feriados, pontes e datas de celebração nacional de um ano."""
-    return _resposta_ano(ano if ano is not None else date.today().year, tipo)
+    return _year_response(year if year is not None else date.today().year, type)
 
 
-@router.get("/feriados/{ano}", response_model=FeriadosAnoOut)
-def listar_feriados_do_ano(
-    ano: Annotated[
+@router.get("/holidays/{year}", response_model=HolidaysYearOut)
+def list_holidays_by_year(
+    year: Annotated[
         int,
         Path(
             ge=PRIMEIRO_ANO,
@@ -95,7 +106,7 @@ def listar_feriados_do_ano(
             description=f"Ano pretendido (a partir de {PRIMEIRO_ANO}).",
         ),
     ],
-    tipo: TipoFiltroDep = None,
-) -> FeriadosAnoOut:
+    type: TypeFilterDep = None,
+) -> HolidaysYearOut:
     """Lista os feriados, pontes e datas de celebração nacional do ano indicado."""
-    return _resposta_ano(ano, tipo)
+    return _year_response(year, type)

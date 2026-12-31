@@ -5,80 +5,80 @@ from pydantic import BaseModel
 
 from app.bancos import Banco, obter_banco, pesquisar_bancos, validar_iban
 
-router = APIRouter(prefix="/v1", tags=["bancos e IBAN"])
+router = APIRouter(prefix="/v1", tags=["banks and IBAN"])
 
 
-class FonteBancos(BaseModel):
-    entidade: str = "Banco Nacional de Angola (BNA)"
-    referencia: str = "Lista de instituições bancárias autorizadas e Aviso n.º 06/2015"
+class BankSource(BaseModel):
+    entity: str = "Banco Nacional de Angola (BNA)"
+    reference: str = "Lista de instituições bancárias autorizadas e Aviso n.º 06/2015"
     url: str = "https://www.bna.ao"
 
 
-class BancoOut(BaseModel):
-    codigo: str
-    sigla: str
-    nome: str
-    prefixo_iban: str
+class BankOut(BaseModel):
+    code: str
+    acronym: str
+    name: str
+    iban_prefix: str
     swift: str | None
-    fonte: FonteBancos
+    source: BankSource
 
 
-class ValidacaoIbanOut(BaseModel):
+class IbanValidationOut(BaseModel):
     iban: str
-    valido: bool
-    motivo: str | None
-    codigo_banco: str | None
-    codigo_balcao: str | None
-    numero_conta: str | None
-    banco: BancoOut | None
+    valid: bool
+    reason: str | None
+    bank_code: str | None
+    branch_code: str | None
+    account_number: str | None
+    bank: BankOut | None
 
 
-def _banco_out(banco: Banco) -> BancoOut:
-    return BancoOut(
-        codigo=banco.codigo,
-        sigla=banco.sigla,
-        nome=banco.nome,
-        prefixo_iban=banco.prefixo_iban,
+def _bank_out(banco: Banco) -> BankOut:
+    return BankOut(
+        code=banco.codigo,
+        acronym=banco.sigla,
+        name=banco.nome,
+        iban_prefix=banco.prefixo_iban,
         swift=banco.swift,
-        fonte=FonteBancos(),
+        source=BankSource(),
     )
 
 
-@router.get("/bancos", response_model=list[BancoOut])
-def listar_bancos(
+@router.get("/banks", response_model=list[BankOut])
+def list_banks(
     q: Annotated[
         str | None,
         Query(min_length=1, description="Pesquisa por nome, sigla ou código BNA."),
     ] = None,
-) -> list[BancoOut]:
+) -> list[BankOut]:
     """Lista os bancos comerciais autorizados em Angola, com prefixo IBAN e SWIFT."""
-    return [_banco_out(b) for b in pesquisar_bancos(q)]
+    return [_bank_out(b) for b in pesquisar_bancos(q)]
 
 
-@router.get("/bancos/validar-iban", response_model=ValidacaoIbanOut)
-def validar_iban_angola(
+@router.get("/banks/validate-iban", response_model=IbanValidationOut)
+def validate_angolan_iban(
     iban: Annotated[str, Query(min_length=2, description="IBAN angolano a validar.")],
-) -> ValidacaoIbanOut:
+) -> IbanValidationOut:
     """Valida um IBAN angolano (25 caracteres, ISO 7064 Mod 97-10) e identifica o banco."""
     resultado = validar_iban(iban)
-    return ValidacaoIbanOut(
+    return IbanValidationOut(
         iban=resultado.iban,
-        valido=resultado.valido,
-        motivo=resultado.motivo,
-        codigo_banco=resultado.codigo_banco,
-        codigo_balcao=resultado.codigo_balcao,
-        numero_conta=resultado.numero_conta,
-        banco=_banco_out(resultado.banco) if resultado.banco is not None else None,
+        valid=resultado.valido,
+        reason=resultado.motivo,
+        bank_code=resultado.codigo_banco,
+        branch_code=resultado.codigo_balcao,
+        account_number=resultado.numero_conta,
+        bank=_bank_out(resultado.banco) if resultado.banco is not None else None,
     )
 
 
-@router.get("/bancos/{identificador}", response_model=BancoOut)
-def obter_banco_por_codigo_ou_sigla(identificador: str) -> BancoOut:
+@router.get("/banks/{identifier}", response_model=BankOut)
+def get_bank(identifier: str) -> BankOut:
     """Devolve o detalhe de um banco pelo código BNA (ex.: `0040`) ou sigla (ex.: `BAI`)."""
-    banco = obter_banco(identificador)
+    banco = obter_banco(identifier)
     if banco is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Banco '{identificador}' não encontrado.",
+            detail=f"Banco '{identifier}' não encontrado.",
         )
-    return _banco_out(banco)
+    return _bank_out(banco)
