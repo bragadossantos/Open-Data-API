@@ -280,4 +280,4 @@ TEST_DATABASE_URL="postgresql+psycopg://angola:angola@localhost:5433/angola" pyt
 
 Encontraste um dado errado ou queres propor uma melhoria? Consulta o [guia de contribuição](CONTRIBUTING.md) e indica sempre a lei e a página do Diário da República.
 
-Histórico de alterações em [CHANGELOG.md](CHANGELOG.md).
+Histórico de alterações em [CHANGELOG.md](CHANGELOG.md). Notas e ideias para próximas versões em [ROADMAP.md](ROADMAP.md).
