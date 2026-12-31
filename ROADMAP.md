@@ -1,52 +1,105 @@
 # Roadmap e Notas para Futuras Versões
 
-Este documento regista ideias, avaliações e notas para próximas versões da **Angola Open Data API**.
+Este documento regista ideias, validações de viabilidade e notas de planeamento rumo à **`v1.0.0`** (prevista para o próximo ano) da **Angola Open Data API**.
 
-> **Princípio orientador:** cada dado deve indicar claramente a sua origem. Dados legais/oficiais citam o diploma do *Diário da República* ou entidade reguladora; dados colaborativos ou de fontes abertas (ex.: OpenStreetMap) devem ter a fonte e a licença explicitamente marcadas para não se misturarem com dados oficiais.
-
----
-
-## Em análise
-
-### Bairros, localidades e coordenadas (para formulários e entregas)
-
-- **Sugestão:** adicionar bairros e localidades dentro dos municípios, com coordenadas (`latitude`, `longitude`), combinando OpenStreetMap (OSM) e contribuições da comunidade.
-- **Avaliação:** **alto valor prático** (é uma das maiores lacunas em formulários de morada, e-commerce e entregas em Angola).
-- **Cuidados técnicos e legais:**
-  1. **Não misturar origem oficial com colaborativa:** distinguir explicitamente `source.type` (`official` vs `openstreetmap` vs `community`) e `source.license`.
-  2. **Licença do OpenStreetMap (ODbL):** exige atribuição (*© OpenStreetMap contributors*) e regras de *share-alike* para bases derivadas. Deve ficar documentado em `data/` e nas respostas da API.
-  3. **Cobertura e qualidade desigual:** Luanda, Benguela, Huambo e Lobito têm melhor cobertura no OSM; municípios do interior podem ter poucos bairros ou nomes duplicados/desactualizados.
-  4. **Ligação à Lei n.º 8/25:** associar cada localidade ao `municipality_code` (e `commune_code` quando possível) sem quebrar a hierarquia oficial.
-  5. **Processo de validação:** contribuições da comunidade devem exigir fonte ou coordenadas verificáveis no PR para evitar lixo ou duplicações.
-- **Estratégia recomendada (por fases):**
-  - **Fase 1 (piloto):** começar por 1–2 províncias/municípios com boa cobertura (ex.: Luanda) usando um export/script reprodutível do OSM.
-  - **Fase 2:** expor rotas `/v1/localities` (ou `/v1/municipalities/{code}/localities`) com filtros por `municipality`, `province`, `q` e campos `latitude`, `longitude`, `source`.
-  - **Fase 3:** expandir progressivamente a mais municípios e aceitar PRs da comunidade com template de validação próprio.
+> **Princípio orientador:** cada dado deve indicar claramente a sua origem. Dados legais/oficiais citam o diploma do *Diário da República* ou entidade reguladora; dados colaborativos ou de fontes abertas (ex.: OpenStreetMap) devem ter `source.type` (`official`, `openstreetmap`, `community`) e `source.license` explícitos para nunca se misturarem com dados oficiais.
 
 ---
 
-## Outros conjuntos de dados candidatos
+## Matriz de validação para a `v1.0.0`
 
-### Baixa manutenção (fáceis de manter)
-- **Códigos de identificação de Angola:** ISO 3166-1 (`AO` / `AGO` / `024`), ISO 3166-2 por província, moeda (`AOA` / `Kz` / `973`), fuso horário (`Africa/Luanda`, `UTC+1`).
-- **Matrículas automóveis:** siglas provinciais das chapas de matrícula.
+| Domínio / Ideia | Viabilidade | Esforço / Manutenção | Horizonte sugerido |
+| --- | --- | --- | --- |
+| **Legislação em dados** (índice curado + relações *altera/revoga*) | **Alta** | Baixa | `v0.4.0` / `v1.0.0` |
+| **Códigos ISO, moeda, matrículas e aeroportos** | **Alta** | Baixa | `v0.4.0` / `v1.0.0` |
+| **Instituições de ensino superior** (instituições, fase 1) | **Alta** | Baixa–Média | `v1.0.0` |
+| **Bairros e localidades** (OSM + comunidade, piloto Luanda) | **Média–Alta** | Média | `v1.0.0` (piloto) |
+| **Hospitais públicos de referência** (MINSA) | **Média–Alta** | Baixa | `v1.0.0` |
+| **Serviços públicos (guia do cidadão)** | **Média** | Alta (custos mudam) | Pós-`v1.0.0` (com `last_verified_at`) |
+| **Cursos do ensino superior** (fase 2) | **Média** | Alta | Pós-`v1.0.0` |
+| **Centros de saúde e farmácias** (contactos e horários) | **Baixa** (como oficial) | Muito alta | Via espelho OSM |
+| **Escolas e institutos médios** | **Baixa** (volume/fonte) | Muito alta | Pós-`v1.0.0` |
+| **Transportes de Luanda em GTFS** | **Alta (impacto)** | Muito alta (campo) | Projecto companheiro (piloto CFL) |
+| **Postos de combustível / POIs** (mapa colaborativo) | **Redundante c/ OSM** | Muito alta | Consumir do OSM (não duplicar) |
+
+---
+
+## Notas detalhadas por domínio
+
+### 1. Economia e legislação
+
+#### Legislação em dados *(prioridade alta)*
+- **Ideia:** índice de leis, decretos e avisos com `number`, `date`, `official_gazette`, `subject` e relações (`amends`, `repeals`, `references`).
+- **Validação:** encaixe perfeito no ADN da API — resolve directamente a navegação entre diplomas como **Lei n.º 11/18 → altera Lei n.º 10/11** ou **Lei n.º 8/25 → codifica Lei n.º 14/24**.
+- **Âmbito realista:** não tentar indexar toda a legislação do país de uma só vez; começar pelos diplomas de referência (os que sustentam a própria API e os mais citados por devs/empresas).
+
+#### Outros dados económicos (candidatos)
+- **Salário mínimo nacional** e histórico (Decretos Presidenciais).
+- **Fiscalidade e trabalho:** escalões do **IRT**, taxas de **INSS** e **IVA** (AGT / *Diário da República*).
+- **Taxas de câmbio:** fora do âmbito até existir fonte oficial pública estável e automatizável.
+
+---
+
+### 2. Educação
+
+#### Instituições de ensino superior *(bom candidato para `v1.0.0`)*
+- **Ideia:** universidades e institutos superiores, província, natureza (pública/privada), estado de reconhecimento e cursos. Liga bem à *Kombinu*.
+- **Validação:** viável em **duas fases**:
+  - **Fase 1 (`v1.0.0`):** lista de instituições reconhecidas com decreto de criação/reconhecimento (fonte: MESCTI / *Diário da República*).
+  - **Fase 2 (pós-`v1.0.0`):** catálogo de cursos por instituição (volume e frequência de mudança maiores).
+
+#### Escolas e institutos médios *(pós-`v1.0.0`)*
+- **Ideia:** lista com localização e cursos técnicos para orientação vocacional.
+- **Validação:** baixa viabilidade inicial pela escala (milhares de escolas) e ausência de dataset aberto centralizado. Se avançar no futuro, começar apenas por institutos médios técnicos de referência (fonte: MED).
+
+---
+
+### 3. Saúde e serviços
+
+#### Unidades de saúde
+- **Ideia:** hospitais, centros de saúde e farmácias por município, com contactos e horários (nunca dados de pacientes).
+- **Validação:** separar em **duas camadas**:
+  - **Hospitais públicos de referência (MINSA):** conjunto pequeno, estável e oficial — viável para `v1.0.0`.
+  - **Centros de saúde e farmácias (horários/contactos):** mudam com frequência; melhor usar espelho filtrado do OpenStreetMap (com atribuição ODbL) do que prometer como registo oficial.
+
+#### Serviços públicos — guia do cidadão *(pós-`v1.0.0`)*
+- **Ideia:** documentos necessários, custos e locais para BI, passaporte, registo de empresa ou carta de condução.
+- **Validação:** muito útil, mas **arriscado se ficar desactualizado** (taxas e emolumentos alteram-se por despacho/decreto). Requisito obrigatório antes de incluir: campos `last_verified_at` e `source` oficial em cada serviço + processo ágil de correcção via issue `dado-errado`.
+
+---
+
+### 4. Moradas, transportes e cidade
+
+#### Bairros, localidades e coordenadas *(piloto para `v1.0.0`)*
+- **Ideia:** bairros e localidades dentro dos municípios com `latitude` e `longitude` (OpenStreetMap + comunidade).
+- **Validação:** alto valor prático para formulários e entregas.
+- **Cuidados obrigatórios:**
+  1. Separar explicitamente origem oficial (`Lei n.º 8/25`) de `openstreetmap` / `community`.
+  2. Cumprir licença **ODbL** (*© OpenStreetMap contributors* + *share-alike*).
+  3. Cobertura desigual (melhor em Luanda, Benguela, Huambo e Lobito).
+- **Plano por fases:** piloto com Luanda → rotas `/v1/localities` → expansão progressiva com validação de PRs.
+
+#### Transportes de Luanda em GTFS *(projecto companheiro)*
+- **Ideia:** rotas e paragens de autocarros e comboio no formato padrão **GTFS** (legível por Google Maps e apps de mobilidade).
+- **Validação:** impacto enorme, mas fora do formato simples da API REST (exige `shapes.txt`, `stop_times.txt`, `calendar.txt`, validação GTFS e levantamento de campo). Recomendado como **repositório companheiro**, começando por um piloto viável como o **Caminho de Ferro de Luanda (CFL)**.
+
+#### Postos de combustível e pontos de interesse *(não duplicar OSM)*
+- **Ideia:** mapa colaborativo com validação da comunidade.
+- **Validação:** **não vale a pena construir do zero** — o OpenStreetMap já cumpre esse papel. Se for necessário na API, contribuir directamente no OSM e expor apenas um espelho filtrado com atribuição ODbL.
+
+---
+
+### 5. Referências rápidas de baixa manutenção
+
+- **Códigos de Angola:** ISO 3166-1 (`AO` / `AGO` / `024`), ISO 3166-2 por província, moeda (`AOA` / `Kz` / `973`), fuso horário (`Africa/Luanda`, `UTC+1`).
+- **Matrículas automóveis:** siglas provinciais.
 - **Aeroportos (IATA / ICAO):** código, nome, província/município e coordenadas (ex.: `LAD`/`FNLU`, `NBJ`/`FNBJ`, `SDD`/`FNUB`).
 
-### Alto uso (mas exigem actualização periódica)
-- **Salário mínimo nacional** e histórico de actualizações (Decretos Presidenciais).
-- **Fiscalidade e trabalho:** escalões do **IRT**, taxas de **Segurança Social (INSS)** e **IVA** (AGT / *Diário da República*).
-- **Instituições de ensino superior** reconhecidas (MESCTI).
-- **Hospitais públicos de referência** por província (MINSA).
-
-### Fora do âmbito por enquanto
-- **Taxas de câmbio:** só entrará quando existir fonte oficial pública estável e automatizável.
-- **Feriados anteriores a 2019 e feriados locais / tolerâncias de ponto pontuais.**
-
 ---
 
-## Melhorias técnicas previstas
+## Melhorias técnicas previstas antes da `v1.0.0`
 
-- **Cache HTTP:** cabeçalhos `Cache-Control` / `ETag` nas rotas de leitura de dados estáticos (divisão administrativa, feriados, bancos e prefixos).
-- **Rate limiting** na camada de proxy/CDN caso o tráfego público cresça significativamente.
-- **CI remoto:** reactivar o check `verificar` no GitHub Actions assim que a facturação da conta estiver regularizada.
-- **Estabilização `v1.0.0`:** congelar o contrato em inglês criado na `v0.3.0` após um período de feedback real da comunidade.
+- **Cache HTTP:** cabeçalhos `Cache-Control` / `ETag` nas rotas de leitura estática.
+- **Rate limiting** na camada de proxy/CDN caso o tráfego público cresça.
+- **CI remoto:** reactivar o check `verificar` no GitHub Actions quando a facturação da conta estiver regularizada.
+- **Estabilização do contrato `v1.0.0`:** congelar o contrato em inglês (criado na `v0.3.0`) após recolher feedback real da comunidade.
