@@ -4,6 +4,12 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ## [Por publicar]
 
+### Adicionado (a caminho da `0.4.0` em `develop`)
+
+- Validadores estruturais de documentos (`format_only`, em conformidade com a Lei n.º 22/11): `GET /v1/documents/validate-bi`, `GET /v1/documents/validate-nif` (Decreto Executivo n.º 366/17) e `GET /v1/documents/validate-passport` (com suporte opcional a MRZ ICAO Doc 9303 TD3).
+- Validação e conversão NBA → IBAN em `GET /v1/banks/validate-nba`.
+- Cálculo de dias úteis (descontando fins de semana, feriados e pontes da Lei n.º 11/18) em `GET /v1/holidays/is-working-day` e `GET /v1/holidays/working-days`.
+
 ## [0.3.0] - 2026-12-31
 
 ### Alterado

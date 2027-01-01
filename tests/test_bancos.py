@@ -60,3 +60,16 @@ def test_validar_iban_valido_e_invalidos() -> None:
 
     invalido_tamanho = validar_iban("AO060040")
     assert invalido_tamanho.valido is False
+
+
+def test_validar_nba_e_converter_para_iban() -> None:
+    resposta = client.get("/v1/banks/validate-nba", params={"nba": "004400006729503010102"})
+    assert resposta.status_code == 200
+    dados = resposta.json()
+    assert dados["valid"] is True
+    assert dados["iban"] == "AO06004400006729503010102"
+    assert dados["bank"]["acronym"] == "BSOL"
+
+    invalido = client.get("/v1/banks/validate-nba", params={"nba": "00440000"})
+    assert invalido.status_code == 200
+    assert invalido.json()["valid"] is False

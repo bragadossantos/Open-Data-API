@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Query, status
 from pydantic import BaseModel
 
-from app.bancos import Banco, obter_banco, pesquisar_bancos, validar_iban
+from app.bancos import Banco, obter_banco, pesquisar_bancos, validar_iban, validar_nba
 
 router = APIRouter(prefix="/v1", tags=["banks and IBAN"])
 
@@ -61,6 +61,23 @@ def validate_angolan_iban(
 ) -> IbanValidationOut:
     """Valida um IBAN angolano (25 caracteres, ISO 7064 Mod 97-10) e identifica o banco."""
     resultado = validar_iban(iban)
+    return IbanValidationOut(
+        iban=resultado.iban,
+        valid=resultado.valido,
+        reason=resultado.motivo,
+        bank_code=resultado.codigo_banco,
+        branch_code=resultado.codigo_balcao,
+        account_number=resultado.numero_conta,
+        bank=_bank_out(resultado.banco) if resultado.banco is not None else None,
+    )
+
+
+@router.get("/banks/validate-nba", response_model=IbanValidationOut)
+def validate_angolan_nba(
+    nba: Annotated[str, Query(min_length=2, description="NBA/NIB angolano (21 dígitos).")],
+) -> IbanValidationOut:
+    """Valida um NBA/NIB angolano (21 dígitos) e converte para o IBAN correspondente."""
+    resultado = validar_nba(nba)
     return IbanValidationOut(
         iban=resultado.iban,
         valid=resultado.valido,

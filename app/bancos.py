@@ -108,3 +108,38 @@ def validar_iban(iban_bruto: str) -> ResultadoIban:
             banco,
         )
     return ResultadoIban(iban, True, None, codigo_banco, codigo_balcao, numero_conta, banco)
+
+
+def _calcular_digitos_iban_ao(nba: str) -> str:
+    reorganizado = nba + "AO00"
+    numerico = "".join(str(ord(c) - 55) if c.isalpha() else c for c in reorganizado)
+    resto = 0
+    for ch in numerico:
+        resto = (resto * 10 + int(ch)) % 97
+    return f"{98 - resto:02d}"
+
+
+def validar_nba(nba_bruto: str) -> ResultadoIban:
+    """Valida um NBA/NIB angolano (21 dígitos) e converte para IBAN (25 caracteres)."""
+    nba = re.sub(r"[\s.-]+", "", nba_bruto)
+    if len(nba) != 21 or not nba.isdigit():
+        return ResultadoIban(
+            nba,
+            False,
+            f"NBA angolano deve ter exactamente 21 dígitos numéricos (recebeu {len(nba)}).",
+            None,
+            None,
+            None,
+            None,
+        )
+    digitos = _calcular_digitos_iban_ao(nba)
+    iban = f"AO{digitos}{nba}"
+    return ResultadoIban(
+        iban=iban,
+        valido=True,
+        motivo=None,
+        codigo_banco=nba[0:4],
+        codigo_balcao=nba[4:8],
+        numero_conta=nba[8:21],
+        banco=obter_banco(nba[0:4]),
+    )

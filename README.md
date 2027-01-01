@@ -3,7 +3,7 @@
 API pública e gratuita com dados de referência de Angola — **divisão político-administrativa**, **feriados nacionais**, **bancos/IBAN** e **prefixos telefónicos** — onde cada dado indica a fonte oficial.
 
 - **API pública:** <https://angola-open-data-api.onrender.com>
-- **Versão actual:** `0.3.0`
+- **Versão em desenvolvimento:** `0.4.0` (branch `develop`; produção em `main`: `0.3.0`)
 - **Documentação interactiva (Swagger UI):** <https://angola-open-data-api.onrender.com/docs>
 - **Especificação OpenAPI:** <https://angola-open-data-api.onrender.com/openapi.json>
 - **ReDoc:** <https://angola-open-data-api.onrender.com/redoc>
@@ -109,14 +109,27 @@ Calculados a partir de `2019` com base na Lei n.º 11/18. Anos anteriores a `201
 | --- | --- | --- | --- |
 | `GET` | `/v1/holidays` | `year` (def. ano actual, ≥ 2019), `type` (`holiday`, `bridge`, `observance`) | Feriados, pontes e celebrações do ano. |
 | `GET` | `/v1/holidays/{year}` | `type` (`holiday`, `bridge`, `observance`) | Mesmo resultado, com o ano no caminho. |
+| `GET` | `/v1/holidays/is-working-day` | `date` (`YYYY-MM-DD`) | Indica se uma data é dia útil (desconta fins de semana, feriados e pontes). |
+| `GET` | `/v1/holidays/working-days` | `start`, `end` (`YYYY-MM-DD`) | Conta dias úteis, fins de semana, feriados e pontes num intervalo (máx. 5 anos). |
 
-### Bancos e IBAN (`/v1`)
+### Bancos, NBA e IBAN (`/v1`)
 
 | Método | Rota | Parâmetros de consulta | Descrição |
 | --- | --- | --- | --- |
 | `GET` | `/v1/banks` | `q` | Lista bancos comerciais licenciados pelo BNA (`code`, `acronym`, `name`, `iban_prefix`, `swift`). |
 | `GET` | `/v1/banks/validate-iban` | `iban` | Valida IBAN angolano (25 caracteres, ISO 7064 Mod 97-10) e identifica o banco. |
+| `GET` | `/v1/banks/validate-nba` | `nba` | Valida NBA/NIB (21 dígitos) e converte para o IBAN correspondente. |
 | `GET` | `/v1/banks/{identifier}` | — | Detalhe de um banco pelo código BNA (ex.: `0040`) ou sigla (ex.: `BAI`). |
+
+### Documentos — validação estrutural (`/v1/documents`)
+
+> Apenas validação de formato (`"verification_scope": "format_only"`), sem consulta a bases do Estado nem armazenamento de dados pessoais (Lei n.º 22/11).
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/documents/validate-bi` | `number` | Valida a estrutura de 14 caracteres do BI angolano. |
+| `GET` | `/v1/documents/validate-nif` | `nif` | Valida NIF angolano (10 dígitos empresa ou 14 caracteres singular). |
+| `GET` | `/v1/documents/validate-passport` | `number`, `mrz_line1`, `mrz_line2` | Valida padrão do passaporte e, opcionalmente, MRZ (ICAO Doc 9303 TD3). |
 
 ### Telefones (`/v1`)
 

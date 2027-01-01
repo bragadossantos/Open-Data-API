@@ -36,3 +36,37 @@ def test_ano_por_defeito_responde_200() -> None:
     resposta = client.get("/v1/holidays")
     assert resposta.status_code == 200
     assert resposta.json()["year"] >= 2019
+
+
+def test_is_working_day_e_contagem() -> None:
+    ponte = client.get("/v1/holidays/is-working-day", params={"date": "2027-02-05"})
+    assert ponte.status_code == 200
+    assert ponte.json()["is_working_day"] is False
+    assert ponte.json()["reason"] == "bridge"
+
+    feriado = client.get("/v1/holidays/is-working-day", params={"date": "2027-02-04"})
+    assert feriado.status_code == 200
+    assert feriado.json()["is_working_day"] is False
+    assert feriado.json()["reason"] == "holiday"
+
+    util = client.get("/v1/holidays/is-working-day", params={"date": "2027-02-03"})
+    assert util.status_code == 200
+    assert util.json()["is_working_day"] is True
+
+    contagem = client.get(
+        "/v1/holidays/working-days",
+        params={"start": "2027-02-01", "end": "2027-02-07"},
+    )
+    assert contagem.status_code == 200
+    corpo = contagem.json()
+    assert corpo["total_days"] == 7
+    assert corpo["working_days"] == 3
+    assert corpo["holidays"] == 1
+    assert corpo["bridges"] == 1
+    assert corpo["weekends"] == 2
+
+    invalido = client.get(
+        "/v1/holidays/working-days",
+        params={"start": "2027-02-10", "end": "2027-02-01"},
+    )
+    assert invalido.status_code == 400
