@@ -146,6 +146,27 @@ Calculados a partir de `2019` com base na Lei n.º 11/18. Anos anteriores a `201
 | `GET` | `/v1/airports` | `province`, `q` | Lista os 14 principais aeroportos comerciais com códigos IATA/ICAO e coordenadas. |
 | `GET` | `/v1/airports/{code}` | — | Detalhe de um aeroporto por código IATA (ex.: `LAD`) ou ICAO (ex.: `FNLU`). |
 
+### Veículos / matrículas (`/v1/vehicles`)
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/vehicles/plate-codes` | `q` | Siglas provinciais de matrículas (Decreto Presidencial n.º 202/16). |
+| `GET` | `/v1/vehicles/validate-plate` | `plate` | Valida matrícula actual (`LDA-00-00-AA`) ou legada (`LD-00-00-AA`). |
+
+### Ensino superior (`/v1`)
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/universities` | `ownership` (`public`/`private`), `province`, `q` | Lista 22 instituições de ensino superior reconhecidas (MESCTI — fase 1). |
+| `GET` | `/v1/universities/{acronym}` | — | Detalhe de uma instituição pela sigla (ex.: `UAN`, `UCAN`). |
+
+### Saúde — hospitais de referência (`/v1`)
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/hospitals` | `level` (`tertiary`/`general`/`specialized`), `province`, `q` | Hospitais públicos de referência (MINSA, sem dados pessoais). |
+| `GET` | `/v1/hospitals/{hospital_id}` | — | Detalhe de um hospital pelo identificador. |
+
 ### Telefones (`/v1`)
 
 | Método | Rota | Parâmetros de consulta | Descrição |
