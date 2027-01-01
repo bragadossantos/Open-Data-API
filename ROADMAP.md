@@ -12,7 +12,8 @@ Este documento regista ideias, validações de viabilidade e notas de planeament
 | --- | --- | --- | --- |
 | **Legislação em dados** (índice curado + relações *altera/revoga*) | **Alta** | Baixa | `v0.4.0` / `v1.0.0` |
 | **Códigos ISO, moeda, matrículas e aeroportos** | **Alta** | Baixa | `v0.4.0` / `v1.0.0` |
-| **Validação estrutural de BI e Passaporte/MRZ** (*format only*) | **Alta** | Baixa | `v0.4.0` |
+| **Validação estrutural de BI, NIF e Passaporte/MRZ** (*format only*) | **Alta** | Baixa | `v0.4.0` |
+| **Conversor/validador NBA ↔ IBAN e dias úteis** | **Alta** | Baixa | `v0.4.0` |
 | **Instituições de ensino superior** (instituições, fase 1) | **Alta** | Baixa–Média | `v1.0.0` |
 | **Bairros e localidades** (OSM + comunidade, piloto Luanda) | **Média–Alta** | Média | `v1.0.0` (piloto) |
 | **Hospitais públicos de referência** (MINSA) | **Média–Alta** | Baixa | `v1.0.0` |
@@ -101,6 +102,12 @@ Este documento regista ideias, validações de viabilidade e notas de planeament
     - `BO` (Bengo), `BA` (Benguela), `BE` (Bié), `CA` (Cabinda), `CC` (Cuando Cubango), `KN` (Cuanza-Norte), `KS` (Cuanza-Sul), `CN` (Cunene), `HO` (Huambo), `HA` (Huíla), `LA` (Luanda), `LN` (Lunda-Norte), `LS` (Lunda-Sul), `ME` (Malanje), `MO` (Moxico), `NE` (Namibe), `UE` (Uíge), `ZA` (Zaire).
   - **Pendentes de confirmação (Lei n.º 14/24):** ainda sem confirmação pública das siglas de 2 letras no BI físico para **Icolo e Bengo** (`IBE`), **Moxico Leste** (`MLE`), **Cuando** (`CDO`) e eventual alteração de **Cubango** (`CGO`). Até lá, validar o padrão `\d{9}[A-Z]{2}\d{3}` sem rejeitar falsos negativos para as novas províncias.
   - **Nota:** as **21 siglas de 3 letras** da **Lei n.º 8/25** já estão confirmadas em [`data/provincias.csv`](data/provincias.csv) (`CDA`, `ZRE`, `UGE`, `BGO`, `LDA`, `IBE`, `CNO`, `CSU`, `MJE`, `LNO`, `LSU`, `MCO`, `MLE`, `BIE`, `HBO`, `BLA`, `NBE`, `HLA`, `CNE`, `CGO`, `CDO`).
+- **NIF (`GET /v1/documents/validate-nif?nif=...`):**
+  - *Decreto Executivo n.º 366/17 (AGT)* — pessoa colectiva (empresa): **10 dígitos numéricos** começando por `5`; pessoa singular: **14 caracteres** no mesmo padrão do BI.
+- **Conversor e validador NBA ↔ IBAN (`GET /v1/banks/validate-nba?nba=...`):**
+  - Valida os **21 dígitos** domésticos (NBA/NIB) e calcula os dígitos de controlo ISO 7064 Mod 97-10 para devolver o IBAN angolano correspondente (25 caracteres), reutilizando `app/bancos.py`.
+- **Dias úteis (`GET /v1/holidays/is-working-day` e `GET /v1/holidays/working-days`):**
+  - Indica se uma data é dia útil e conta dias úteis, fins de semana, feriados e pontes num intervalo, reutilizando `app/feriados.py`.
 - **Passaporte e MRZ (`GET /v1/documents/validate-passport?number=...`):**
   - Valida o padrão visual do passaporte ordinário angolano (1–2 letras + 7 dígitos, ex.: `N` + 7 dígitos).
   - Opcionalmente aceita as 2 linhas **MRZ** (norma **ICAO Doc 9303 TD3**, 2×44 caracteres) para validar matematicamente os dígitos de controlo (número, data de nascimento, validade e composto) e o código emissor `AGO`.
