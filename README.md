@@ -131,6 +131,13 @@ Calculados a partir de `2019` com base na Lei n.º 11/18. Anos anteriores a `201
 | `GET` | `/v1/documents/validate-nif` | `nif` | Valida NIF angolano (10 dígitos empresa ou 14 caracteres singular). |
 | `GET` | `/v1/documents/validate-passport` | `number`, `mrz_line1`, `mrz_line2` | Valida padrão do passaporte e, opcionalmente, MRZ (ICAO Doc 9303 TD3). |
 
+### Legislação em dados (`/v1`)
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/legislation` | `topic`, `status` (`active`, `repealed`), `q` | Índice curado de diplomas legais e relações (`amends`, `repeals`, `references`). |
+| `GET` | `/v1/legislation/{diploma_id}` | — | Detalhe de um diploma (ex.: `lei-11-18`, `dp-245-21`). |
+
 ### Telefones (`/v1`)
 
 | Método | Rota | Parâmetros de consulta | Descrição |

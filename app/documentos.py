@@ -249,4 +249,3 @@ def validar_passaporte(
     if mrz_resultado is not None and not mrz_resultado.valid:
         return ResultadoPassaporte(numero, False, mrz_resultado.reason, mrz_resultado)
     return ResultadoPassaporte(numero, True, None, mrz_resultado)
-

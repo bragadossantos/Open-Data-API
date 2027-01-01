@@ -97,7 +97,9 @@ def validate_nif(
         province_code=r.province_code,
         province_name=r.province_name,
         province_code_confirmed=r.province_code_confirmed,
-        source=DocumentSource(reference="AGT — Decreto Executivo n.º 366/17"),
+        source=DocumentSource(
+            reference="AGT — Decreto Presidencial n.º 245/21 (revogou DE 366/17)"
+        ),
     )
 
 
@@ -131,4 +133,3 @@ def validate_passport(
         mrz=mrz_out,
         source=DocumentSource(reference="SME / ICAO Doc 9303 (TD3)"),
     )
-
