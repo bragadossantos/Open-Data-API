@@ -1,6 +1,7 @@
 acronym,name,ownership,province_code
 UAN,"Universidade Agostinho Neto",public,LDA
 UNILUANDA,"Universidade de Luanda",public,LDA
+UNINBE,"Universidade do Namibe",public,NBE
 UMN,"Universidade Mandume ya Ndemufayo",public,HLA
 UKB,"Universidade Katyavala Bwila",public,BLA
 UJES,"Universidade José Eduardo dos Santos",public,HBO
@@ -9,6 +10,13 @@ UON,"Universidade 11 de Novembro",public,CDA
 ULAN,"Universidade Lueji A'Nkonde",public,LNO
 UCC,"Universidade Cuito Cuanavale",public,CGO
 URNM,"Universidade Rainha Njinga Mbandi",public,MJE
+ISCED-LUA,"Instituto Superior de Ciências da Educação de Luanda",public,LDA
+ISCED-BLA,"Instituto Superior de Ciências da Educação de Benguela",public,BLA
+ISCED-CDA,"Instituto Superior de Ciências da Educação de Cabinda",public,CDA
+ISCED-SUMBE,"Instituto Superior de Ciências da Educação do Sumbe",public,CSU
+ISCED-HBO,"Instituto Superior de Ciências da Educação do Huambo",public,HBO
+ISCED-HLA,"Instituto Superior de Ciências da Educação da Huíla",public,HLA
+ISCED-UGE,"Instituto Superior de Ciências da Educação do Uíge",public,UGE
 ISTM,"Instituto Superior Técnico Militar",public,LDA
 ISCPC,"Instituto Superior de Ciências Policiais e Criminais",public,LDA
 UCAN,"Universidade Católica de Angola",private,LDA
@@ -20,4 +28,27 @@ UOR,"Universidade Óscar Ribas",private,LDA
 UTANGA,"Universidade Técnica de Angola",private,LDA
 UNIA,"Universidade Independente de Angola",private,LDA
 UGS,"Universidade Gregório Semedo",private,LDA
+UNIBELAS,"Universidade de Belas",private,LDA
+UNIC,"Universidade Internacional do Cuanza",private,BIE
 ISPTEC,"Instituto Superior Politécnico de Tecnologias e Ciências",private,LDA
+IMETRO,"Instituto Superior Politécnico Metropolitano de Angola",private,LDA
+INSUTEC,"Instituto Superior Politécnico de Ciências e Tecnologia",private,LDA
+ISPAJ,"Instituto Superior Politécnico Alvorecer da Juventude",private,LDA
+ISPA-ATL,"Instituto Superior Politécnico Atlântida",private,LDA
+ISPT,"Instituto Superior Politécnico Tocoísta",private,LDA
+ISIA,"Instituto Superior Politécnico Internacional de Angola",private,LDA
+ISP-ZANGO,"Instituto Superior Politécnico do Zango",private,LDA
+ISP-BITA,"Instituto Superior Politécnico do Bita",private,LDA
+ISPP-KILAMBA,"Instituto Superior Politécnico Privado do Kilamba",private,LDA
+ISPB,"Instituto Superior Politécnico de Benguela",private,BLA
+ISPC-BLA,"Instituto Superior Politécnico Católico de Benguela",private,BLA
+ISP-OMBAKA,"Instituto Superior Politécnico de Ombaka",private,BLA
+ISP-PIAGET-BLA,"Instituto Superior Politécnico Jean Piaget de Benguela",private,BLA
+ISP-LUSIADA-BLA,"Instituto Superior Politécnico Lusíada de Benguela",private,BLA
+ISP-MARAVILHA,"Instituto Superior Politécnico Maravilha",private,BLA
+ISP-CUITO,"Instituto Superior Politécnico do Cuito",private,BIE
+ISP-NDUNDUMA,"Instituto Superior Politécnico Ndunduma",private,BIE
+ISP-CABINDA,"Instituto Superior Politécnico de Cabinda",private,CDA
+ISP-LUSIADA-CDA,"Instituto Superior Politécnico Lusíada de Cabinda",private,CDA
+ISP-CDAN,"Instituto Superior Politécnico Cardeal Dom Alexandre do Nascimento",private,MJE
+IS-NYL,"Instituto Superior Nimi ya Lukeni",private,UGE

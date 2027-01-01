@@ -1,7 +1,9 @@
 # Instituições de Ensino Superior (Fase 1)
 
-Fonte: **MESCTI — Ministério do Ensino Superior, Ciência, Tecnologia e Inovação** (<https://mescti.gov.ao>).
+Fontes:
+- **MESCTI — Ministério do Ensino Superior, Ciência, Tecnologia e Inovação** (<https://mescti.gov.ao>)
+- **INAGBE — Instituto Nacional de Gestão de Bolsas de Estudo** (<https://www.inagbe.gov.ao>)
 
 ## Âmbito
 
-Lista curada das principais universidades e institutos superiores públicos e privados reconhecidos em Angola (22 instituições na fase 1). Cursos e estatuto detalhado de acreditação ficam para uma fase posterior, devendo ser sempre confirmados directamente junto do MESCTI.
+Lista curada com **53 instituições de ensino superior** públicas e privadas (universidades, ISCEDs e institutos superiores politécnicos) distribuídas por 12 províncias. Cursos e estatuto detalhado de acreditação do INAAREES devem ser sempre confirmados directamente junto do MESCTI.
