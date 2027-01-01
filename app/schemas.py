@@ -1,43 +1,43 @@
 from pydantic import BaseModel, ConfigDict
 
 
-class Fonte(BaseModel):
-    diploma: str
-    diario_da_republica: str
-    pagina: int
+class Source(BaseModel):
+    act: str
+    official_gazette: str
+    page: int
 
 
-class Pagina[T](BaseModel):
+class Page[T](BaseModel):
     total: int
-    limite: int
-    deslocamento: int
-    itens: list[T]
+    limit: int
+    offset: int
+    items: list[T]
 
 
-class ProvinciaOut(BaseModel):
+class ProvinceOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    codigo: str
-    numero: str
-    nome: str
-    sede_codigo: str
-    sede: str
-    fonte: Fonte
+    code: str
+    number: str
+    name: str
+    headquarters_code: str
+    headquarters: str
+    source: Source
 
 
-class MunicipioOut(BaseModel):
+class MunicipalityOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    codigo: str
-    provincia_codigo: str
-    nome: str
-    fonte: Fonte
+    code: str
+    province_code: str
+    name: str
+    source: Source
 
 
-class ComunaOut(BaseModel):
+class CommuneOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    codigo: str
-    municipio_codigo: str
-    nome: str
-    fonte: Fonte
+    code: str
+    municipality_code: str
+    name: str
+    source: Source

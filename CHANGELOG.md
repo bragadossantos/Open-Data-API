@@ -4,6 +4,26 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ## [Por publicar]
 
+### Adicionado (a caminho da `0.4.0` em `develop`)
+
+- Validadores estruturais de documentos (`format_only`, em conformidade com a Lei n.º 22/11): `GET /v1/documents/validate-bi`, `GET /v1/documents/validate-nif` (Decreto Executivo n.º 366/17) e `GET /v1/documents/validate-passport` (com suporte opcional a MRZ ICAO Doc 9303 TD3).
+- Validação e conversão NBA → IBAN em `GET /v1/banks/validate-nba`.
+- Cálculo de dias úteis (descontando fins de semana, feriados e pontes da Lei n.º 11/18) em `GET /v1/holidays/is-working-day` e `GET /v1/holidays/working-days`.
+
+## [0.3.0] - 2026-12-31
+
+### Alterado
+
+- **Breaking:** endpoints, parâmetros de consulta e chaves JSON (entrada e saída) padronizados em inglês (`/v1/provinces`, `/v1/municipalities`, `/v1/communes`, `/v1/holidays`, `/v1/banks`, `/v1/phones`), mantendo os valores oficiais e a documentação em português.
+
+## [0.2.0] - 2026-12-30
+
+### Adicionado
+
+- Bancos comerciais autorizados pelo BNA (`data/bancos.csv`), rotas `/v1/bancos`, `/v1/bancos/{identificador}` e validação de IBAN angolano (25 caracteres, ISO 7064 Mod 97-10) em `/v1/bancos/validar-iban`.
+- Prefixos telefónicos do Plano Nacional de Numeração do INACOM (`data/prefixos_telefone.csv`), rotas `/v1/telefones/prefixos` e validação E.164 (`+244` + 9 dígitos) em `/v1/telefones/validar`.
+- Endpoint leve `GET /ping` sem acesso à base de dados e configuração de deploy para Render + Neon (`render.yaml`, CORS público).
+
 ## [0.1.0] - 2026-12-30
 
 ### Adicionado

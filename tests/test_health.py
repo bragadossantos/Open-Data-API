@@ -10,13 +10,13 @@ from app.main import app
 
 
 @pytest.mark.parametrize(
-    ("url", "codigo", "base_de_dados"),
+    ("url", "codigo", "database"),
     [
         ("sqlite://", 200, "ok"),
-        ("sqlite:////caminho/que/nao/existe.db", 503, "indisponivel"),
+        ("sqlite:////caminho/que/nao/existe.db", 503, "unavailable"),
     ],
 )
-def test_health(url: str, codigo: int, base_de_dados: str) -> None:
+def test_health(url: str, codigo: int, database: str) -> None:
     def sessao() -> Iterator[Session]:
         with Session(create_engine(url)) as session:
             yield session
@@ -28,4 +28,19 @@ def test_health(url: str, codigo: int, base_de_dados: str) -> None:
         app.dependency_overrides.clear()
 
     assert resposta.status_code == codigo
-    assert resposta.json()["base_de_dados"] == base_de_dados
+    assert resposta.json()["database"] == database
+
+
+def test_ping_sem_base_de_dados() -> None:
+    resposta = TestClient(app).get("/ping")
+    assert resposta.status_code == 200
+    assert resposta.json() == {"status": "ok"}
+
+
+def test_cors_permite_get_publico() -> None:
+    resposta = TestClient(app).get(
+        "/v1/holidays/2027",
+        headers={"Origin": "https://exemplo.ao"},
+    )
+    assert resposta.status_code == 200
+    assert resposta.headers.get("access-control-allow-origin") == "*"

@@ -1,0 +1,26 @@
+prefixo,tipo,descricao,operadora_ou_provincia
+222,fixo,Rede fixa geográfica,Luanda
+223,fixo,Rede fixa geográfica,Luanda
+231,fixo,Rede fixa geográfica,Cabinda
+232,fixo,Rede fixa geográfica,Zaire
+233,fixo,Rede fixa geográfica,Uíge
+234,fixo,Rede fixa geográfica,Bengo
+235,fixo,Rede fixa geográfica,Cuanza-Norte
+236,fixo,Rede fixa geográfica,Cuanza-Sul
+241,fixo,Rede fixa geográfica,Huambo
+248,fixo,Rede fixa geográfica,Bié
+249,fixo,Rede fixa geográfica,Cuando Cubango
+251,fixo,Rede fixa geográfica,Malanje
+252,fixo,Rede fixa geográfica,Lunda-Norte
+253,fixo,Rede fixa geográfica,Lunda-Sul
+254,fixo,Rede fixa geográfica,Moxico
+261,fixo,Rede fixa geográfica,Huíla
+264,fixo,Rede fixa geográfica,Namibe
+265,fixo,Rede fixa geográfica,Cunene
+272,fixo,Rede fixa geográfica,Benguela
+91,movel,Rede móvel celular (atribuição histórica/principal),Movicel / Unitel
+92,movel,Rede móvel celular (atribuição histórica/principal),Unitel
+93,movel,Rede móvel celular (atribuição histórica/principal),Unitel
+94,movel,Rede móvel celular (atribuição histórica/principal),Unitel
+95,movel,Rede móvel celular (atribuição histórica/principal),Unitel / Africell
+99,movel,Rede móvel celular (atribuição histórica/principal),Movicel
