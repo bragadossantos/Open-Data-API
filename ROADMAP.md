@@ -12,6 +12,7 @@ Este documento regista ideias, validações de viabilidade e notas de planeament
 | --- | --- | --- | --- |
 | **Legislação em dados** (índice curado + relações *altera/revoga*) | **Alta** | Baixa | `v0.4.0` / `v1.0.0` |
 | **Códigos ISO, moeda, matrículas e aeroportos** | **Alta** | Baixa | `v0.4.0` / `v1.0.0` |
+| **Validação estrutural de BI e Passaporte/MRZ** (*format only*) | **Alta** | Baixa | `v0.4.0` |
 | **Instituições de ensino superior** (instituições, fase 1) | **Alta** | Baixa–Média | `v1.0.0` |
 | **Bairros e localidades** (OSM + comunidade, piloto Luanda) | **Média–Alta** | Média | `v1.0.0` (piloto) |
 | **Hospitais públicos de referência** (MINSA) | **Média–Alta** | Baixa | `v1.0.0` |
@@ -89,7 +90,22 @@ Este documento regista ideias, validações de viabilidade e notas de planeament
 
 ---
 
-### 5. Referências rápidas de baixa manutenção
+### 5. Validação estrutural de documentos (`v0.4.0` — sem dados pessoais)
+
+- **Conformidade legal (Lei n.º 22/11 — Protecção de Dados Pessoais):**
+  - A API **não** consulta bases do MINJUSDH/DNIC nem do SME, **não** devolve nome ou dados de titulares e **não** armazena nenhum número enviado.
+  - A resposta deve incluir explicitamente `"verification_scope": "format_only"` (não substitui verificação oficial/KYC).
+- **Bilhete de Identidade (`GET /v1/documents/validate-bi?number=...`):**
+  - Estrutura de **14 caracteres**: `9 dígitos + 2 letras (sigla provincial) + 3 dígitos (conservatória/posto)` — ex.: `005404692BO043`.
+  - **Verificação pendente das siglas de 2 letras:** as **21 siglas de 3 letras** da **Lei n.º 8/25** já estão confirmadas em [`data/provincias.csv`](data/provincias.csv) (`CDA`, `ZRE`, `UGE`, `BGO`, `LDA`, `IBE`, `CNO`, `CSU`, `MJE`, `LNO`, `LSU`, `MCO`, `MLE`, `BIE`, `HBO`, `BLA`, `NBE`, `HLA`, `CNE`, `CGO`, `CDO`). Porém, as **siglas de 2 letras impressas no BI** (posições 10–11) variam em listas não oficiais na internet (ex.: `HA`/`HO`/`HI`, `BA`/`BG`, `KN`/`KS`/`CN`/`CS`, `ME`/`MA`, `NE`/`NA`) e ainda **não há tabela pública oficial do MINJUSDH** confirmando as siglas de 2 letras para as 3 novas províncias (**Icolo e Bengo**, **Cuando** e **Moxico Leste**).
+  - **Regra antes de implementar:** validar as 21 siglas de 2 letras contra documentos reais ou orientação oficial do MINJUSDH/DNIRN antes de congelar a lista estrita; até lá, validar o padrão `\d{9}[A-Z]{2}\d{3}` sem rejeitar falsos negativos.
+- **Passaporte e MRZ (`GET /v1/documents/validate-passport?number=...`):**
+  - Valida o padrão visual do passaporte ordinário angolano (1–2 letras + 7 dígitos, ex.: `N` + 7 dígitos).
+  - Opcionalmente aceita as 2 linhas **MRZ** (norma **ICAO Doc 9303 TD3**, 2×44 caracteres) para validar matematicamente os dígitos de controlo (número, data de nascimento, validade e composto) e o código emissor `AGO`.
+
+---
+
+### 6. Referências rápidas de baixa manutenção
 
 - **Códigos de Angola:** ISO 3166-1 (`AO` / `AGO` / `024`), ISO 3166-2 por província, moeda (`AOA` / `Kz` / `973`), fuso horário (`Africa/Luanda`, `UTC+1`).
 - **Matrículas automóveis:** siglas provinciais.
