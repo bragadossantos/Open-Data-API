@@ -4,6 +4,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ## [Por publicar]
 
+## [1.0.0] - 2027-01-02
+
+### Estabilidade e desempenho
+
+- Primeira versão estável (`1.0.0`) congelando o contrato REST `/v1` em inglês (valores oficiais e documentação em português).
+- Adicionado cabeçalho HTTP `Cache-Control: public, max-age=3600` nas respostas `GET 200` de `/v1/` para reduzir latência e uso de base de dados.
+
 ## [0.4.0] - 2027-01-02
 
 ### Adicionado
