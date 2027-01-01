@@ -11,12 +11,12 @@ Este documento regista ideias, validações de viabilidade e notas de planeament
 | Domínio / Ideia | Viabilidade | Esforço / Manutenção | Horizonte sugerido |
 | --- | --- | --- | --- |
 | **Legislação em dados** (índice curado + relações *altera/revoga*) | **Alta** | Baixa | Implementado (`v0.4.0`) |
-| **Códigos ISO, moeda, fuso horário e aeroportos** | **Alta** | Baixa | Implementado (`v0.4.0`; matrículas pendentes) |
+| **Códigos ISO, moeda, fuso horário, aeroportos e matrículas** | **Alta** | Baixa | Em `develop` (`v1.1.0`) |
 | **Validação estrutural de BI, NIF e Passaporte/MRZ** (*format only*) | **Alta** | Baixa | Implementado (`v0.4.0`) |
 | **Conversor/validador NBA ↔ IBAN e dias úteis** | **Alta** | Baixa | Implementado (`v0.4.0`) |
-| **Instituições de ensino superior** (instituições, fase 1) | **Alta** | Baixa–Média | `v1.0.0` |
-| **Bairros e localidades** (OSM + comunidade, piloto Luanda) | **Média–Alta** | Média | `v1.0.0` (piloto) |
-| **Hospitais públicos de referência** (MINSA) | **Média–Alta** | Baixa | `v1.0.0` |
+| **Instituições de ensino superior** (instituições, fase 1) | **Alta** | Baixa–Média | Em `develop` (`v1.1.0`) |
+| **Bairros e localidades** (OSM + comunidade, piloto Luanda) | **Média–Alta** | Média | `v1.1.0+` (piloto) |
+| **Hospitais públicos de referência** (MINSA) | **Média–Alta** | Baixa | Em `develop` (`v1.1.0`) |
 | **Serviços públicos (guia do cidadão)** | **Média** | Alta (custos mudam) | Pós-`v1.0.0` (com `last_verified_at`) |
 | **Cursos do ensino superior** (fase 2) | **Média** | Alta | Pós-`v1.0.0` |
 | **Centros de saúde e farmácias** (contactos e horários) | **Baixa** (como oficial) | Muito alta | Via espelho OSM |
