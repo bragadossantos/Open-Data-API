@@ -83,4 +83,3 @@ def test_validate_passport_e_mrz() -> None:
     assert com_erro.status_code == 200
     assert com_erro.json()["valid"] is False
     assert com_erro.json()["mrz"]["composite_check_valid"] is False
-

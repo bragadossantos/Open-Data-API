@@ -10,7 +10,7 @@ Este documento regista ideias, validações de viabilidade e notas de planeament
 
 | Domínio / Ideia | Viabilidade | Esforço / Manutenção | Horizonte sugerido |
 | --- | --- | --- | --- |
-| **Legislação em dados** (índice curado + relações *altera/revoga*) | **Alta** | Baixa | `v0.4.0` / `v1.0.0` |
+| **Legislação em dados** (índice curado + relações *altera/revoga*) | **Alta** | Baixa | Em `develop` (`v0.4.0`) |
 | **Códigos ISO, moeda, matrículas e aeroportos** | **Alta** | Baixa | `v0.4.0` / `v1.0.0` |
 | **Validação estrutural de BI, NIF e Passaporte/MRZ** (*format only*) | **Alta** | Baixa | Em `develop` (`v0.4.0`) |
 | **Conversor/validador NBA ↔ IBAN e dias úteis** | **Alta** | Baixa | Em `develop` (`v0.4.0`) |
