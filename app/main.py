@@ -1,6 +1,7 @@
+from collections.abc import Awaitable, Callable
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, Response, status
+from fastapi import Depends, FastAPI, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy import text
@@ -22,6 +23,25 @@ app.add_middleware(
     allow_methods=["GET", "HEAD", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def cache_control_headers(
+    request: Request,
+    call_next: Callable[[Request], Awaitable[Response]],
+) -> Response:
+    """Adiciona Cache-Control às respostas GET de referência em /v1."""
+    response = await call_next(request)
+    if (
+        request.method == "GET"
+        and response.status_code == 200
+        and request.url.path.startswith("/v1/")
+        and "cache-control" not in response.headers
+    ):
+        response.headers["Cache-Control"] = "public, max-age=3600"
+    return response
+
+
 app.include_router(divisao.router)
 app.include_router(feriados.router)
 app.include_router(bancos.router)

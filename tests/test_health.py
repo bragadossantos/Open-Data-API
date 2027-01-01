@@ -44,3 +44,10 @@ def test_cors_permite_get_publico() -> None:
     )
     assert resposta.status_code == 200
     assert resposta.headers.get("access-control-allow-origin") == "*"
+    assert resposta.headers.get("cache-control") == "public, max-age=3600"
+
+
+def test_ping_sem_cache_publico() -> None:
+    resposta = TestClient(app).get("/ping")
+    assert resposta.status_code == 200
+    assert "cache-control" not in resposta.headers
