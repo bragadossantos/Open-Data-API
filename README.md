@@ -3,7 +3,7 @@
 API pública e gratuita com dados de referência de Angola — **divisão político-administrativa**, **feriados nacionais**, **bancos/IBAN** e **prefixos telefónicos** — onde cada dado indica a fonte oficial.
 
 - **API pública:** <https://angola-open-data-api.onrender.com>
-- **Versão em desenvolvimento:** `0.4.0` (branch `develop`; produção em `main`: `0.3.0`)
+- **Versão actual:** `0.4.0`
 - **Documentação interactiva (Swagger UI):** <https://angola-open-data-api.onrender.com/docs>
 - **Especificação OpenAPI:** <https://angola-open-data-api.onrender.com/openapi.json>
 - **ReDoc:** <https://angola-open-data-api.onrender.com/redoc>

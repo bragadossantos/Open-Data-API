@@ -4,7 +4,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ## [Por publicar]
 
-### Adicionado (a caminho da `0.4.0` em `develop`)
+## [0.4.0] - 2027-01-02
+
+### Adicionado
 
 - Dados de referência rápida de Angola (`GET /v1/country`) com códigos ISO 3166-1, moeda (`AOA`/`Kz`), fuso horário (`Africa/Luanda`), indicativo e TLD, e aeroportos comerciais (`data/aeroportos.csv`, `GET /v1/airports` e `GET /v1/airports/{code}`).
 - Legislação em dados (`data/legislacao.csv`): rotas `GET /v1/legislation` e `GET /v1/legislation/{diploma_id}` com estado (`active`/`repealed`) e relações (`amends`, `repeals`, `references`).
