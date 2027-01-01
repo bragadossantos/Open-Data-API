@@ -1,0 +1,9 @@
+id,kind,number,date,official_gazette,topic,status,subject,amends,repeals,references
+lei-8-25,lei,8/25,2025-09-16,"I Série, n.º 176",administrative_division,active,"Codificação das Unidades Territoriais (províncias, municípios e comunas)",,,lei-14-24
+lei-14-24,lei,14/24,2024-09-05,"I Série, n.º 171",administrative_division,active,"Divisão Político-Administrativa de Angola (21 províncias, 326 municípios e 378 comunas)",,,
+lei-11-18,lei,11/18,2018-09-28,"I Série, n.º 147",holidays,active,"Altera os artigos 2.º, 3.º e 6.º do regime de feriados nacionais, pontes e datas de celebração nacional",lei-10-11,,
+lei-10-11,lei,10/11,2011-02-16,"I Série, n.º 31",holidays,active,"Regime jurídico dos Feriados Nacionais e Locais e das Datas de Celebração Nacional",,,
+lei-22-11,lei,22/11,2011-06-17,"I Série, n.º 114",data_protection,active,"Lei de Protecção de Dados Pessoais (LPDP)",,,
+aviso-bna-06-15,aviso,06/2015,,BNA,banking,active,"Estrutura do IBAN e do Número Bancário Angolano (NBA)",,,
+de-366-17,decreto_executivo,366/17,2017-07-27,"I Série, n.º 126",tax,repealed,"Regime Jurídico do Número de Identificação Fiscal (NIF)",,,
+dp-245-21,decreto_presidencial,245/21,2021-10-04,,tax,active,"Regime Jurídico do Número de Identificação Fiscal (NIF) vigente",,de-366-17,

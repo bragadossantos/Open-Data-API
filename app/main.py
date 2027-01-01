@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app import __version__
 from app.db import get_session
-from app.routers import bancos, divisao, feriados, telefones
+from app.routers import bancos, divisao, documentos, feriados, legislacao, referencias, telefones
 
 app = FastAPI(
     title="Angola Open Data API",
@@ -26,6 +26,9 @@ app.include_router(divisao.router)
 app.include_router(feriados.router)
 app.include_router(bancos.router)
 app.include_router(telefones.router)
+app.include_router(documentos.router)
+app.include_router(legislacao.router)
+app.include_router(referencias.router)
 
 
 class HealthStatus(BaseModel):
