@@ -122,9 +122,12 @@ Este documento regista ideias, validações de viabilidade e notas de planeament
 
 ---
 
-## Melhorias técnicas previstas antes da `v1.0.0`
+## Melhorias técnicas concluídas na `v1.0.0`
 
-- **Cache HTTP:** cabeçalhos `Cache-Control` / `ETag` nas rotas de leitura estática.
+- **Cache HTTP:** cabeçalho `Cache-Control: public, max-age=3600` nas respostas `GET 200` de `/v1/`.
+- **Estabilização do contrato `v1.0.0`:** contrato `/v1` em inglês congelado e publicado.
+
+## Melhorias técnicas futuras (pós-`v1.0.0`)
+
 - **Rate limiting** na camada de proxy/CDN caso o tráfego público cresça.
 - **CI remoto:** reactivar o check `verificar` no GitHub Actions quando a facturação da conta estiver regularizada.
-- **Estabilização do contrato `v1.0.0`:** congelar o contrato em inglês (criado na `v0.3.0`) após recolher feedback real da comunidade.
