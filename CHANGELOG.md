@@ -7,7 +7,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 ### Adicionado (a caminho da `1.1.0` em `develop`)
 
 - Matrículas automóveis (Decreto Presidencial n.º 202/16): `data/matriculas.csv`, `GET /v1/vehicles/plate-codes` e `GET /v1/vehicles/validate-plate` (formatos actual `LDA-00-00-AA` e legado `LD-00-00-AA`).
-- Instituições de ensino superior — fase 1 (MESCTI): `data/universidades.csv`, `GET /v1/universities` e `GET /v1/universities/{acronym}` (22 instituições públicas e privadas).
+- Instituições de ensino superior — fase 1 (MESCTI / INAGBE): `data/universidades.csv`, `GET /v1/universities` e `GET /v1/universities/{acronym}` (53 instituições públicas e privadas, incluindo ISCEDs e institutos superiores politécnicos provinciais).
 - Hospitais públicos de referência (MINSA, dados estritamente institucionais): `data/hospitais.csv`, `GET /v1/hospitals` e `GET /v1/hospitals/{hospital_id}`.
 
 ## [1.0.0] - 2027-01-02
