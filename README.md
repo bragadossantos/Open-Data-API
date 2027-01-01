@@ -138,6 +138,14 @@ Calculados a partir de `2019` com base na Lei n.º 11/18. Anos anteriores a `201
 | `GET` | `/v1/legislation` | `topic`, `status` (`active`, `repealed`), `q` | Índice curado de diplomas legais e relações (`amends`, `repeals`, `references`). |
 | `GET` | `/v1/legislation/{diploma_id}` | — | Detalhe de um diploma (ex.: `lei-11-18`, `dp-245-21`). |
 
+### País e aeroportos (`/v1`)
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/country` | — | Códigos ISO 3166-1 (`AO`/`AGO`/`024`), moeda (`AOA`/`Kz`), fuso horário (`Africa/Luanda`), indicativo e TLD. |
+| `GET` | `/v1/airports` | `province`, `q` | Lista os 14 principais aeroportos comerciais com códigos IATA/ICAO e coordenadas. |
+| `GET` | `/v1/airports/{code}` | — | Detalhe de um aeroporto por código IATA (ex.: `LAD`) ou ICAO (ex.: `FNLU`). |
+
 ### Telefones (`/v1`)
 
 | Método | Rota | Parâmetros de consulta | Descrição |

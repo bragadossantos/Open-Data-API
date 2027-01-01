@@ -1,0 +1,15 @@
+iata,icao,name,city,province_code,latitude,longitude
+LAD,FNLU,"Aeroporto Internacional 4 de Fevereiro",Luanda,LDA,-8.8584,13.2312
+NBJ,FNBJ,"Aeroporto Internacional Dr. António Agostinho Neto","Bom Jesus",IBE,-9.0507,13.4991
+CBT,FNCT,"Aeroporto Internacional da Catumbela",Catumbela,BLA,-12.4792,13.4869
+SDD,FNUB,"Aeroporto Internacional da Mukanka",Lubango,HLA,-14.9248,13.5767
+NOV,FNHU,"Aeroporto Albano Machado",Huambo,HBO,-12.8089,15.7605
+CAB,FNCA,"Aeroporto Maria Mambo Café",Cabinda,CDA,-5.5984,12.1881
+SZA,FNSO,"Aeroporto do Soyo",Soyo,ZRE,-6.1411,12.3718
+MSZ,FNMO,"Aeroporto Internacional Welwitschia Mirabilis",Moçâmedes,NBE,-15.2612,12.1468
+VHC,FNSA,"Aeroporto Deolinda Rodrigues",Saurimo,LSU,-9.6600,20.4500
+DUE,FNDU,"Aeroporto do Dundo",Dundo,LNO,-7.4009,20.8185
+SVP,FNKU,"Aeroporto Joaquim Kapango",Cuito,BIE,-12.4046,16.9474
+SPP,FNME,"Aeroporto Comandante Kwenha",Menongue,CGO,-14.6576,17.7198
+LUO,FNUE,"Aeroporto do Luena",Luena,MCO,-11.7681,19.8977
+MEG,FNMA,"Aeroporto de Malanje",Malanje,MJE,-9.5251,16.3124

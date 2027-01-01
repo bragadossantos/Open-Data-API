@@ -6,6 +6,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ### Adicionado (a caminho da `0.4.0` em `develop`)
 
+- Dados de referência rápida de Angola (`GET /v1/country`) com códigos ISO 3166-1, moeda (`AOA`/`Kz`), fuso horário (`Africa/Luanda`), indicativo e TLD, e aeroportos comerciais (`data/aeroportos.csv`, `GET /v1/airports` e `GET /v1/airports/{code}`).
 - Legislação em dados (`data/legislacao.csv`): rotas `GET /v1/legislation` e `GET /v1/legislation/{diploma_id}` com estado (`active`/`repealed`) e relações (`amends`, `repeals`, `references`).
 - Validadores estruturais de documentos (`format_only`, em conformidade com a Lei n.º 22/11): `GET /v1/documents/validate-bi`, `GET /v1/documents/validate-nif` (Decreto Presidencial n.º 245/21, que revogou o DE n.º 366/17) e `GET /v1/documents/validate-passport` (com suporte opcional a MRZ ICAO Doc 9303 TD3).
 - Validação e conversão NBA → IBAN em `GET /v1/banks/validate-nba`.
