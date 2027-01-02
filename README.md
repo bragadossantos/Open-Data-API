@@ -157,7 +157,7 @@ Calculados a partir de `2019` com base na Lei n.º 11/18. Anos anteriores a `201
 
 | Método | Rota | Parâmetros de consulta | Descrição |
 | --- | --- | --- | --- |
-| `GET` | `/v1/universities` | `ownership` (`public`/`private`), `province`, `q` | Lista 53 instituições de ensino superior (MESCTI / INAGBE — fase 1). |
+| `GET` | `/v1/universities` | `ownership` (`public`/`private`), `province`, `q` | Lista 71 instituições de ensino superior (MESCTI / INAGBE — fase 1). |
 | `GET` | `/v1/universities/{acronym}` | — | Detalhe de uma instituição pela sigla (ex.: `UAN`, `UCAN`). |
 
 ### Saúde — hospitais de referência (`/v1`)
