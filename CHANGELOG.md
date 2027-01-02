@@ -4,6 +4,12 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ## [Por publicar]
 
+## [1.2.1] - 2027-01-02
+
+### Corrigido
+
+- Adicionada a rota raiz `GET /` com informações gerais e links da API (`/docs`, `/redoc`, `/openapi.json`, `/health` e `/v1/*`), evitando `{"detail": "Not Found"}` ao abrir o URL base.
+
 ## [1.2.0] - 2027-01-02
 
 ### Alterado
