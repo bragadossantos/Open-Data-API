@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from app.localidades import pesquisar_localidades
 from app.schemas import Page
 
-router = APIRouter(prefix="/v1", tags=["localities (OpenStreetMap pilot)"])
+router = APIRouter(prefix="/v1", tags=["localities (OpenStreetMap)"])
 
 
 class OsmSource(BaseModel):
@@ -30,7 +30,11 @@ class LocalityOut(BaseModel):
 def list_localities(
     province: Annotated[
         str | None,
-        Query(description="Código da província (piloto actual disponível para `LDA`)."),
+        Query(
+            description=(
+                "Código da província (ex.: `LDA`, `HBO`, `HLA`, `BLA`, `CDA`, `CGO`, `NBE`)."
+            )
+        ),
     ] = None,
     place_type: Annotated[
         Literal["suburb", "neighbourhood", "quarter", "city_block", "locality", "town", "village"]
