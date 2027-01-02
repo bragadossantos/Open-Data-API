@@ -1,6 +1,15 @@
 # Bairros e localidades de Luanda (Piloto OpenStreetMap)
 
-Este ficheiro contém **120 bairros e localidades** da área metropolitana de Luanda extraídos do **OpenStreetMap** através da Overpass API.
+Este ficheiro contém **173 bairros e localidades** da área metropolitana de Luanda extraídos do **OpenStreetMap** através da Overpass API (`nodes`, `ways` e `relations` com centróide via `out center;`).
+
+## Distribuição por tipo
+
+- `suburb`: 72
+- `neighbourhood`: 72
+- `village`: 19
+- `city_block`: 4
+- `quarter`: 3
+- `town`: 3
 
 ## Atribuição e licença (obrigatório)
 
@@ -15,4 +24,4 @@ Este ficheiro contém **120 bairros e localidades** da área metropolitana de Lu
 python scripts/importar_osm_luanda.py
 ```
 
-Bounding box utilizada: `(-9.12, 13.02, -8.70, 13.48)` (`suburb`, `neighbourhood`, `quarter`).
+Bounding box utilizada: `(-9.40, 12.95, -8.65, 13.65)` (`suburb`, `neighbourhood`, `quarter`, `city_block`, `locality`, `town`, `village`).
