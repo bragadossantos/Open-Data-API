@@ -1,0 +1,121 @@
+osm_id,name,place_type,province_code,latitude,longitude
+node/2049308475,Alvalade,neighbourhood,LDA,-8.830773,13.235761
+node/13072124633,Areia Branca,neighbourhood,LDA,-8.82638,13.208501
+node/2496083138,Bairro Azul,neighbourhood,LDA,-8.825886,13.22189
+node/9997679499,Bairro Cabolombo,neighbourhood,LDA,-8.929464,13.168018
+node/10046403528,Bairro da Mabor,neighbourhood,LDA,-8.815504,13.314731
+node/10044109286,Bairro da Nzinga Mbandi,neighbourhood,LDA,-9.100911,13.245244
+node/11495808212,Bairro Militar,neighbourhood,LDA,-8.910064,13.211654
+node/4314589818,Bairro Neves Bendinha (Ex Bairro Popular),neighbourhood,LDA,-8.843738,13.260873
+node/2047642092,Bairro Operario,neighbourhood,LDA,-8.813796,13.247846
+node/10046425556,Bairro São Pedro da Barra,neighbourhood,LDA,-8.788735,13.293844
+node/8600398369,Bairro Vitrona,neighbourhood,LDA,-9.106279,13.148797
+node/7179696135,Centralidade do Zango V,neighbourhood,LDA,-9.084998,13.459917
+node/2047639504,Combatentes,neighbourhood,LDA,-8.817788,13.253871
+node/2047630764,Comissão do Rangel,neighbourhood,LDA,-8.831379,13.272378
+node/2047640883,Coqueiros,neighbourhood,LDA,-8.813536,13.226898
+node/2047639650,Cruzeiro,neighbourhood,LDA,-8.810716,13.250438
+node/2027914561,Gamek a Direita,neighbourhood,LDA,-8.884054,13.202431
+node/2173441929,Maculusso,neighbourhood,LDA,-8.82278,13.24204
+node/2047639656,Miramar,neighbourhood,LDA,-8.809335,13.249037
+node/5563069763,Morro Bento I,neighbourhood,LDA,-8.899181,13.188828
+node/4780449586,Morro Bento II,neighbourhood,LDA,-8.891936,13.210597
+node/2047640978,Mutamba,neighbourhood,LDA,-8.815058,13.23237
+node/1634901386,Projecto Crédito Jovem,neighbourhood,LDA,-8.937348,13.254788
+node/2888612828,Quarteirão Batuque- Bloco D,neighbourhood,LDA,-8.996226,13.25414
+node/2888622145,Quarteirão Bula Matadi- Bloco R,neighbourhood,LDA,-8.996449,13.271596
+node/2888616791,Quarteirão Ekuikui II- Bloco T,neighbourhood,LDA,-8.996427,13.278923
+node/2888580448,Quarteirão Hungu- Bloco A,neighbourhood,LDA,-8.992772,13.253765
+node/2888622146,Quarteirão Kimpavita- Bloco P,neighbourhood,LDA,-8.993004,13.278827
+node/2888598801,Quarteirão Marimba- Bloco C,neighbourhood,LDA,-8.992814,13.261972
+node/2888622144,Quarteirão Mini-Ya-Lukene- Bloco Q,neighbourhood,LDA,-8.99631,13.268205
+node/2888612823,Quarteirão Miradouro Da Lua- Bloco G,neighbourhood,LDA,-9.000783,13.257928
+node/2888622147,Quarteirão N'gola M'bandi- Bloco M,neighbourhood,LDA,-8.993015,13.271789
+node/2888612822,Quarteirão Ngoma- Bloco F,neighbourhood,LDA,-8.996543,13.262015
+node/2888622143,Quarteirão Nhaca Tolo- Bloco N,neighbourhood,LDA,-8.992877,13.27549
+node/2888622142,Quarteirão Nzinga Mbandi- Bloco L,neighbourhood,LDA,-8.992814,13.267885
+node/2888612827,Quarteirão Olombendo- Bloco E,neighbourhood,LDA,-8.996444,13.257609
+node/2888622148,Quarteirão Rei Katiavala- Bloco S,neighbourhood,LDA,-8.99648,13.274943
+node/2888616789,Quarteirão Rio Chivango - Bloco W,neighbourhood,LDA,-9.000962,13.278966
+node/2888612824,Quarteirão Rio Chivango- Bloco Y,neighbourhood,LDA,-9.004926,13.275061
+node/2888616790,Quarteirão Rio Cunene- Bloco V,neighbourhood,LDA,-9.000613,13.275093
+node/2888612826,Quarteirão Rio Curoca- Bloco X,neighbourhood,LDA,-9.004693,13.270019
+node/2888612821,Quarteirão Rio Kwanza- Bloco U,neighbourhood,LDA,-9.00038,13.271327
+node/2888616792,Quarteirão Rio Longa- Bloco Z,neighbourhood,LDA,-9.004565,13.278795
+node/2888612819,Quarteirão Serra da Kanda- Bloco H,neighbourhood,LDA,-9.000994,13.261114
+node/2888612825,Quarteirão Vale do Pembe- Bloco K,neighbourhood,LDA,-9.00428,13.261909
+node/2888596927,Quarteirão- Bloco B,neighbourhood,LDA,-8.992687,13.257884
+node/7179777912,Urbanização Nova Vida,neighbourhood,LDA,-8.907149,13.230537
+node/2047639503,Valódia,neighbourhood,LDA,-8.820608,13.250641
+node/1637418133,Vila Chinesa,neighbourhood,LDA,-8.942711,13.376603
+node/2047643761,Vila Clotilde,neighbourhood,LDA,-8.820438,13.24458
+node/2047642098,Zangado,neighbourhood,LDA,-8.822029,13.262057
+node/5563069764,Morro Bento,quarter,LDA,-8.896394,13.201054
+node/1637418066,500 casas,suburb,LDA,-8.936785,13.370716
+node/4191329620,Bacia de Retenção do Coelho,suburb,LDA,-8.873926,13.32356
+node/3103327312,Bairro da Bandeira,suburb,LDA,-9.004073,13.135191
+node/2027920661,Bairro das Salinas,suburb,LDA,-8.973747,13.144615
+node/1485574758,Bairro das Tendas,suburb,LDA,-8.979494,13.14691
+node/3771391187,Bairro do Chinguar,suburb,LDA,-8.961301,13.155633
+node/1561178202,Bairro dos CTT,suburb,LDA,-8.81744,13.26563
+node/2409458544,Bairro dos Saiotes,suburb,LDA,-8.834759,13.261524
+node/2409458679,Bairro Indigena,suburb,LDA,-8.827147,13.258145
+node/1640517417,Bairro Kikolo,suburb,LDA,-8.78965,13.332658
+node/1485574759,Bairro Mande,suburb,LDA,-8.98556,13.150645
+node/3769013450,Bairro Matadouro,suburb,LDA,-8.979103,13.113952
+node/1787501536,Bairro Mundial,suburb,LDA,-8.99625,13.127997
+node/1561196645,Bairro Nelito Soares,suburb,LDA,-8.830905,13.25913
+node/1637376054,Bairro Sossego,suburb,LDA,-9.001148,13.218494
+node/771144172,Benfica,suburb,LDA,-8.944328,13.163994
+node/770151827,Boavista,suburb,LDA,-8.801675,13.263399
+node/3079627351,Calemba,suburb,LDA,-8.83864,13.249726
+node/770056992,Camama,suburb,LDA,-8.940237,13.264727
+node/1640495073,Cariango,suburb,LDA,-8.835695,13.281375
+node/769894875,Cassenda,suburb,LDA,-8.845303,13.229526
+node/1633560921,Cassequel,suburb,LDA,-8.849133,13.248174
+node/1633559617,Cassequel do Buraco,suburb,LDA,-8.842189,13.248367
+node/1640498135,Cazenga Popular,suburb,LDA,-8.833533,13.287747
+node/1634902614,Chimbicato,suburb,LDA,-8.931133,13.248391
+node/1635348608,Cidade do Kilamba,suburb,LDA,-8.999527,13.265404
+node/2027912505,Coreia,suburb,LDA,-8.827564,13.218326
+node/2027914050,Corimba,suburb,LDA,-8.865198,13.199755
+node/770026928,Cuca,suburb,LDA,-8.815232,13.27731
+node/1634902967,Dangereux,suburb,LDA,-8.933123,13.208281
+node/3207286984,Estalagem,suburb,LDA,-8.881182,13.335504
+node/1634902616,Fubu,suburb,LDA,-8.931342,13.230463
+node/2027915822,Gamek,suburb,LDA,-8.889484,13.208037
+node/1655555467,Golf,suburb,LDA,-8.862048,13.256786
+node/1655553681,Golf II,suburb,LDA,-8.879369,13.252902
+node/3068041551,Grafanil Bar,suburb,LDA,-8.864849,13.310805
+node/1634902615,Iraque,suburb,LDA,-8.921126,13.248407
+node/2985906527,Jacinto Chipa,suburb,LDA,-8.923568,13.332763
+node/1178964664,Kapalanga,suburb,LDA,-8.911638,13.391518
+node/1178967726,Kapalanga II,suburb,LDA,-8.903498,13.391346
+node/1637389617,Kifangondo,suburb,LDA,-8.763384,13.423986
+node/2027910508,Kinanga,suburb,LDA,-8.818568,13.223927
+node/1640515675,Mabor,suburb,LDA,-8.794114,13.306737
+node/2027913632,Mabunda,suburb,LDA,-8.848311,13.207662
+node/770027266,Maianga,suburb,LDA,-8.826776,13.230391
+node/1561196675,Marcal,suburb,LDA,-8.820281,13.258292
+node/2049304773,Martires de Kifangondo,suburb,LDA,-8.84118,13.236747
+node/1634854126,Onjo-Yeto,suburb,LDA,-8.911586,13.302953
+node/1634150664,Palanca,suburb,LDA,-8.860704,13.26607
+node/1640498595,Patricio,suburb,LDA,-8.821044,13.286824
+node/12839621670,Patriota,suburb,LDA,-8.950528,13.201406
+node/2027910822,Praia do Bispo,suburb,LDA,-8.819486,13.220563
+node/1561178200,Precol,suburb,LDA,-8.821839,13.269965
+node/769894825,Prenda,suburb,LDA,-8.836811,13.222629
+node/3066930121,Rocha Pinto,suburb,LDA,-8.85792,13.213189
+node/2027912702,Samba,suburb,LDA,-8.838791,13.212125
+node/770151846,Sambizanga,suburb,LDA,-8.804356,13.271513
+node/1634854277,Sapu,suburb,LDA,-8.933903,13.308022
+node/769989730,São Paulo,suburb,LDA,-8.813525,13.255922
+node/1640485990,Tala-Hady,suburb,LDA,-8.838357,13.279529
+node/769894726,Talatona,suburb,LDA,-8.920556,13.191123
+node/1561190880,Terra Nova,suburb,LDA,-8.836756,13.268098
+node/1178821922,Triangulo,suburb,LDA,-8.831467,13.267675
+node/769897719,Vila Alice,suburb,LDA,-8.826764,13.247647
+node/14346282042,Vila Flor,suburb,LDA,-8.989839,13.304335
+node/9812019148,Xuxa Dela,suburb,LDA,-8.984415,13.142017
+node/1487127430,Zona Verde,suburb,LDA,-8.985733,13.179005
+node/1637773884,Zona Verde II,suburb,LDA,-9.006254,13.188094

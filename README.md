@@ -167,6 +167,14 @@ Calculados a partir de `2019` com base na Lei n.º 11/18. Anos anteriores a `201
 | `GET` | `/v1/hospitals` | `level` (`tertiary`/`general`/`specialized`), `province`, `q` | Hospitais públicos de referência (MINSA, sem dados pessoais). |
 | `GET` | `/v1/hospitals/{hospital_id}` | — | Detalhe de um hospital pelo identificador. |
 
+### Bairros e localidades — piloto OpenStreetMap (`/v1`)
+
+> Dados abertos colaborativos (© OpenStreetMap contributors, licença **ODbL-1.0**), separados dos dados oficiais do *Diário da República*.
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/localities` | `province`, `place_type`, `q`, `limit`, `offset` | Lista 120 bairros e localidades de Luanda com `latitude` e `longitude`. |
+
 ### Telefones (`/v1`)
 
 | Método | Rota | Parâmetros de consulta | Descrição |
