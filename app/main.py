@@ -73,6 +73,39 @@ class HealthStatus(BaseModel):
     version: str
 
 
+@app.get("/")
+def root() -> dict[str, object]:
+    """Informações gerais e links rápidos da API."""
+    return {
+        "name": "Angola Open Data API",
+        "version": __version__,
+        "description": "Dados de referência de Angola, com a fonte oficial de cada um.",
+        "docs": "/docs",
+        "redoc": "/redoc",
+        "openapi": "/openapi.json",
+        "health": "/health",
+        "repository": "https://github.com/bragadossantos/Open-Data-API",
+        "endpoints": [
+            "/v1/provinces",
+            "/v1/municipalities",
+            "/v1/communes",
+            "/v1/holidays",
+            "/v1/banks",
+            "/v1/phones/prefixes",
+            "/v1/documents/validate-bi",
+            "/v1/documents/validate-nif",
+            "/v1/documents/validate-passport",
+            "/v1/legislation",
+            "/v1/country",
+            "/v1/airports",
+            "/v1/vehicles/plate-codes",
+            "/v1/universities",
+            "/v1/hospitals",
+            "/v1/localities",
+        ],
+    }
+
+
 @app.get("/ping")
 def ping() -> dict[str, str]:
     """Resposta leve sem aceder à base de dados (útil para keep-alive/uptime)."""

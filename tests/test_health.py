@@ -31,6 +31,15 @@ def test_health(url: str, codigo: int, database: str) -> None:
     assert resposta.json()["database"] == database
 
 
+def test_root_devolve_info_e_links() -> None:
+    resposta = TestClient(app).get("/")
+    assert resposta.status_code == 200
+    dados = resposta.json()
+    assert dados["name"] == "Angola Open Data API"
+    assert dados["docs"] == "/docs"
+    assert "/v1/provinces" in dados["endpoints"]
+
+
 def test_ping_sem_base_de_dados() -> None:
     resposta = TestClient(app).get("/ping")
     assert resposta.status_code == 200
