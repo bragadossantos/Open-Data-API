@@ -17,6 +17,7 @@ from app.routers import (
     feriados,
     hospitais,
     legislacao,
+    localidades,
     referencias,
     telefones,
     universidades,
@@ -63,6 +64,7 @@ app.include_router(referencias.router)
 app.include_router(veiculos.router)
 app.include_router(universidades.router)
 app.include_router(hospitais.router)
+app.include_router(localidades.router)
 
 
 class HealthStatus(BaseModel):
