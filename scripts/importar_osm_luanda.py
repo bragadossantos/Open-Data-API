@@ -1,5 +1,6 @@
 """Importa bairros e localidades de Luanda a partir do OpenStreetMap (Overpass API).
 
+Inclui nodes, ways e relations (com centróide via `out center;`) para maior cobertura.
 Licença dos dados obtidos: ODbL 1.0 (© OpenStreetMap contributors).
 Uso:
     python scripts/importar_osm_luanda.py
@@ -11,17 +12,16 @@ from pathlib import Path
 import httpx
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
-# Bounding box da área metropolitana de Luanda (sul, oeste, norte, este).
-BBOX_LUANDA = (-9.12, 13.02, -8.70, 13.48)
+# Bounding box alargada da província/área metropolitana de Luanda (sul, oeste, norte, este).
+BBOX_LUANDA = (-9.40, 12.95, -8.65, 13.65)
+PLACE_TYPES = "suburb|neighbourhood|quarter|city_block|locality|town|village"
 SAIDA = Path(__file__).parent.parent / "data" / "localidades_luanda.csv"
 
 
 def main() -> None:
     s, w, n, e = BBOX_LUANDA
     consulta = (
-        f"[out:json][timeout:30];"
-        f'node["place"~"^(suburb|neighbourhood|quarter)$"]({s},{w},{n},{e});'
-        f"out body;"
+        f'[out:json][timeout:60];nwr["place"~"^({PLACE_TYPES})$"]({s},{w},{n},{e});out center;'
     )
     resposta = httpx.get(
         OVERPASS_URL,
@@ -29,7 +29,7 @@ def main() -> None:
         headers={
             "User-Agent": "AngolaOpenDataAPI/1.1 (+https://github.com/bragadossantos/Open-Data-API)"
         },
-        timeout=45.0,
+        timeout=75.0,
     )
     resposta.raise_for_status()
     elementos = resposta.json().get("elements", [])
@@ -40,7 +40,9 @@ def main() -> None:
         tags = el.get("tags", {})
         nome = str(tags.get("name", "")).strip()
         place = str(tags.get("place", "")).strip()
-        if not nome or not place:
+        lat = el.get("lat") if "lat" in el else el.get("center", {}).get("lat")
+        lon = el.get("lon") if "lon" in el else el.get("center", {}).get("lon")
+        if not nome or not place or lat is None or lon is None:
             continue
         chave = (nome.casefold(), place)
         if chave in vistos:
@@ -48,12 +50,12 @@ def main() -> None:
         vistos.add(chave)
         linhas.append(
             {
-                "osm_id": f"node/{el['id']}",
+                "osm_id": f"{el['type']}/{el['id']}",
                 "name": nome,
                 "place_type": place,
                 "province_code": "LDA",
-                "latitude": round(float(el["lat"]), 6),
-                "longitude": round(float(el["lon"]), 6),
+                "latitude": round(float(lat), 6),
+                "longitude": round(float(lon), 6),
             }
         )
 
@@ -67,7 +69,13 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(linhas)
 
+    contagens: dict[str, int] = {}
+    for linha in linhas:
+        pt = str(linha["place_type"])
+        contagens[pt] = contagens.get(pt, 0) + 1
     print(f"Guardados {len(linhas)} bairros/localidades em {SAIDA}")
+    for k, v in sorted(contagens.items()):
+        print(f"  - {k}: {v}")
 
 
 if __name__ == "__main__":

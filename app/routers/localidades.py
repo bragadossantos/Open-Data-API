@@ -33,8 +33,14 @@ def list_localities(
         Query(description="Código da província (piloto actual disponível para `LDA`)."),
     ] = None,
     place_type: Annotated[
-        Literal["suburb", "neighbourhood", "quarter"] | None,
-        Query(description="Filtrar por tipo OSM: `suburb`, `neighbourhood` ou `quarter`."),
+        Literal["suburb", "neighbourhood", "quarter", "city_block", "locality", "town", "village"]
+        | None,
+        Query(
+            description=(
+                "Filtrar por tipo OSM: `suburb`, `neighbourhood`, `quarter`, "
+                "`city_block`, `locality`, `town` ou `village`."
+            )
+        ),
     ] = None,
     q: Annotated[
         str | None,
