@@ -4,6 +4,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ## [Por publicar]
 
+### Alterado (a caminho da `1.2.0` em `develop`)
+
+- Bairros e localidades (OpenStreetMap `ODbL-1.0`) expandidos de **173** (apenas Luanda) para **417** em **14 províncias** (`data/localidades.csv` e `scripts/importar_osm_angola.py`).
+
 ## [1.1.0] - 2027-01-02
 
 ### Adicionado
