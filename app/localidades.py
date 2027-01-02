@@ -1,4 +1,4 @@
-"""Bairros e localidades de Luanda — piloto OpenStreetMap (ODbL 1.0)."""
+"""Bairros e localidades de Angola — OpenStreetMap (ODbL 1.0)."""
 
 import csv
 from dataclasses import dataclass
@@ -7,7 +7,7 @@ from pathlib import Path
 
 from app.texto import normalizar
 
-_DADOS = Path(__file__).parent.parent / "data" / "localidades_luanda.csv"
+_DADOS = Path(__file__).parent.parent / "data" / "localidades.csv"
 
 
 @dataclass(frozen=True)

@@ -3,7 +3,7 @@
 API pública e gratuita com dados de referência de Angola — **divisão político-administrativa**, **feriados nacionais**, **bancos/IBAN** e **prefixos telefónicos** — onde cada dado indica a fonte oficial.
 
 - **API pública:** <https://angola-open-data-api.onrender.com>
-- **Versão actual:** `1.1.0` (contrato `/v1` estável)
+- **Versão actual:** `1.2.0` (contrato `/v1` estável)
 - **Documentação interactiva (Swagger UI):** <https://angola-open-data-api.onrender.com/docs>
 - **Especificação OpenAPI:** <https://angola-open-data-api.onrender.com/openapi.json>
 - **ReDoc:** <https://angola-open-data-api.onrender.com/redoc>
@@ -173,7 +173,7 @@ Calculados a partir de `2019` com base na Lei n.º 11/18. Anos anteriores a `201
 
 | Método | Rota | Parâmetros de consulta | Descrição |
 | --- | --- | --- | --- |
-| `GET` | `/v1/localities` | `province`, `place_type`, `q`, `limit`, `offset` | Lista 173 bairros e localidades de Luanda com `latitude` e `longitude`. |
+| `GET` | `/v1/localities` | `province`, `place_type`, `q`, `limit`, `offset` | Lista 417 bairros e localidades em 14 províncias com `latitude` e `longitude`. |
 
 ### Telefones (`/v1`)
 

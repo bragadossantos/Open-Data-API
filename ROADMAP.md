@@ -15,7 +15,7 @@ Este documento regista ideias, validações de viabilidade e notas de planeament
 | **Validação estrutural de BI, NIF e Passaporte/MRZ** (*format only*) | **Alta** | Baixa | Implementado (`v0.4.0`) |
 | **Conversor/validador NBA ↔ IBAN e dias úteis** | **Alta** | Baixa | Implementado (`v0.4.0`) |
 | **Instituições de ensino superior** (instituições, fase 1) | **Alta** | Baixa–Média | Implementado (`v1.1.0`, 71 IES) |
-| **Bairros e localidades** (OSM + comunidade, piloto Luanda) | **Média–Alta** | Média | Piloto implementado (`v1.1.0`, 173 locais OSM) |
+| **Bairros e localidades** (OSM + comunidade) | **Média–Alta** | Média | **417 locais em 14 províncias** (`v1.2.0`) |
 | **Hospitais públicos de referência** (MINSA) | **Média–Alta** | Baixa | Implementado (`v1.1.0`, 9 unidades) |
 | **Serviços públicos (guia do cidadão)** | **Média** | Alta (custos mudam) | Pós-`v1.0.0` (com `last_verified_at`) |
 | **Cursos do ensino superior** (fase 2) | **Média** | Alta | Pós-`v1.0.0` |
