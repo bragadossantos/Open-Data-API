@@ -3,7 +3,7 @@
 API pública e gratuita com dados de referência de Angola — **divisão político-administrativa**, **feriados nacionais**, **bancos/IBAN** e **prefixos telefónicos** — onde cada dado indica a fonte oficial.
 
 - **API pública:** <https://angola-open-data-api.onrender.com>
-- **Versão actual:** `1.0.0` (contrato `/v1` estável)
+- **Versão actual:** `1.1.0` (contrato `/v1` estável)
 - **Documentação interactiva (Swagger UI):** <https://angola-open-data-api.onrender.com/docs>
 - **Especificação OpenAPI:** <https://angola-open-data-api.onrender.com/openapi.json>
 - **ReDoc:** <https://angola-open-data-api.onrender.com/redoc>
@@ -145,6 +145,35 @@ Calculados a partir de `2019` com base na Lei n.º 11/18. Anos anteriores a `201
 | `GET` | `/v1/country` | — | Códigos ISO 3166-1 (`AO`/`AGO`/`024`), moeda (`AOA`/`Kz`), fuso horário (`Africa/Luanda`), indicativo e TLD. |
 | `GET` | `/v1/airports` | `province`, `q` | Lista os 14 principais aeroportos comerciais com códigos IATA/ICAO e coordenadas. |
 | `GET` | `/v1/airports/{code}` | — | Detalhe de um aeroporto por código IATA (ex.: `LAD`) ou ICAO (ex.: `FNLU`). |
+
+### Veículos / matrículas (`/v1/vehicles`)
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/vehicles/plate-codes` | `q` | Siglas provinciais de matrículas (Decreto Presidencial n.º 202/16). |
+| `GET` | `/v1/vehicles/validate-plate` | `plate` | Valida matrícula actual (`LDA-00-00-AA`) ou legada (`LD-00-00-AA`). |
+
+### Ensino superior (`/v1`)
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/universities` | `ownership` (`public`/`private`), `province`, `q` | Lista 71 instituições de ensino superior (MESCTI / INAGBE — fase 1). |
+| `GET` | `/v1/universities/{acronym}` | — | Detalhe de uma instituição pela sigla (ex.: `UAN`, `UCAN`). |
+
+### Saúde — hospitais de referência (`/v1`)
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/hospitals` | `level` (`tertiary`/`general`/`specialized`), `province`, `q` | Hospitais públicos de referência (MINSA, sem dados pessoais). |
+| `GET` | `/v1/hospitals/{hospital_id}` | — | Detalhe de um hospital pelo identificador. |
+
+### Bairros e localidades — piloto OpenStreetMap (`/v1`)
+
+> Dados abertos colaborativos (© OpenStreetMap contributors, licença **ODbL-1.0**), separados dos dados oficiais do *Diário da República*.
+
+| Método | Rota | Parâmetros de consulta | Descrição |
+| --- | --- | --- | --- |
+| `GET` | `/v1/localities` | `province`, `place_type`, `q`, `limit`, `offset` | Lista 173 bairros e localidades de Luanda com `latitude` e `longitude`. |
 
 ### Telefones (`/v1`)
 

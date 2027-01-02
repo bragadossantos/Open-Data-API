@@ -1,0 +1,10 @@
+id,name,level,specialty,province_code
+josina-machel,"Hospital Josina Machel (Maria Pia)",tertiary,geral,LDA
+americo-boavida,"Hospital Américo Boavida",tertiary,geral,LDA
+david-bernardino,"Hospital Pediátrico de Luanda Dr. David Bernardino",tertiary,pediatria,LDA
+cardeal-alexandre,"Complexo Hospitalar de Doenças Cardio-Pulmonares Cardeal Dom Alexandre do Nascimento",tertiary,cardiopulmonar,LDA
+lucrecia-paim,"Maternidade Lucrécia Paim",specialized,obstetricia_ginecologia,LDA
+hospital-prenda,"Hospital do Prenda",tertiary,geral,LDA
+pedale,"Complexo Hospitalar Pedro Maria Tonha Pedalé",tertiary,geral,LDA
+iacc,"Instituto Angolano de Controlo do Câncer (IACC)",specialized,oncologia,LDA
+hospital-geral-luanda,"Hospital Geral de Luanda",general,geral,LDA
