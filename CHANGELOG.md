@@ -4,7 +4,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/) e o projet
 
 ## [Por publicar]
 
-### Adicionado (a caminho da `1.1.0` em `develop`)
+## [1.1.0] - 2027-01-02
+
+### Adicionado
 
 - Piloto de bairros e localidades de Luanda via OpenStreetMap (ODbL 1.0): `data/localidades_luanda.csv` (173 registos de `nodes`, `ways` e `relations` com coordenadas), script reprodutível `scripts/importar_osm_luanda.py` e rota `GET /v1/localities`.
 - Matrículas automóveis (Decreto Presidencial n.º 202/16): `data/matriculas.csv`, `GET /v1/vehicles/plate-codes` e `GET /v1/vehicles/validate-plate` (formatos actual `LDA-00-00-AA` e legado `LD-00-00-AA`).
